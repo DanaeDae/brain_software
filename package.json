@@ -1,0 +1,49 @@
+{
+  "name": "digital-eeg-host-software",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "release:check": "node scripts/release.mjs check",
+    "release:sync": "node scripts/release.mjs sync",
+    "release:prepare": "node scripts/release.mjs prepare",
+    "test:release": "node --test scripts/release.test.mjs",
+    "setup:demo": "node scripts/setup-demo.mjs",
+    "seed:admin": "uv run --project backend python scripts/seed_admin.py",
+    "dev": "node scripts/dev.mjs",
+    "dev:local": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-dev.ps1",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:backend": "uv run --project backend python -m eeg_backend.cli serve --port 8000",
+    "build": "npm run ui:check && npm run build --workspace frontend",
+    "test:backend": "uv run --project backend python -m pytest backend/tests",
+    "test:e2e": "npm run test:e2e --workspace frontend",
+    "test:checks": "npm run ui:check && npm run release:check && npm run test:ui-tokens && npm run test:release && npm run test:windows && npm run test:desktop && npm run test:electron-debug-deploy && npm run test:electron-release && npm run test:linux-deploy",
+    "test": "npm run test:checks && npm run test:backend && npm run test:e2e && npm run build && npm run test:electron",
+    "test:electron": "npm --prefix client test",
+    "lint:backend": "uv run --project backend ruff check backend scripts/e2e_backend.py",
+    "ui:sync": "node scripts/ui-tokens.mjs",
+    "ui:check": "node scripts/ui-tokens.mjs --check",
+    "test:ui-tokens": "node --test scripts/ui-tokens.test.mjs",
+    "deploy:electron-debug": "node scripts/deploy-electron-debug.mjs",
+    "build:electron-release": "node scripts/build-electron-release.mjs",
+    "test:electron-debug-deploy": "node --test scripts/deploy-electron-debug.test.mjs",
+    "test:desktop": "node --test scripts/backend-startup.test.mjs scripts/deploy-desktop.test.mjs",
+    "deploy:desktop": "node scripts/deploy-desktop.mjs",
+    "test:windows": "node --test scripts/windows.test.mjs",
+    "deploy:linux": "uv run scripts/deploy-linux.py",
+    "test:linux-deploy": "uv run --project backend python -m unittest discover -s scripts/linux -p \"test_*.py\" && node --test scripts/linux-http-uuid.test.mjs",
+    "build:electron-release:win": "node scripts/build-electron-release.mjs --platform=win32",
+    "build:electron-release:mac": "node scripts/build-electron-release.mjs --platform=darwin",
+    "build:release-packager": "node scripts/build-release-packager.mjs",
+    "open:release-packager": "node scripts/build-release-packager.mjs --open",
+    "test:electron-release": "node --test scripts/electron-release.test.mjs client/runtime.test.cjs client/lifecycle.test.cjs tools/release-packager/build-job.test.cjs"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.30"
+  }
+}

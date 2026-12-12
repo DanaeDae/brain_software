@@ -1,0 +1,52 @@
+.el-message.app-message {
+  --el-message-bg-color: var(--eeg-color-surface);
+  --el-message-border-color: var(--eeg-color-border-light);
+  --el-message-text-color: var(--eeg-color-text-strong);
+  --el-message-close-icon-color: var(--eeg-color-dialog-close);
+  --el-message-close-hover-color: var(--eeg-color-text-strong);
+  --el-message-close-size: var(--eeg-icon-small);
+  z-index: var(--eeg-z-message) !important;
+  width: var(--eeg-message-width);
+  max-width: calc(100vw - 2 * var(--eeg-space-16));
+  min-height: var(--eeg-space-48);
+  padding: var(--eeg-space-8) var(--eeg-space-12);
+  gap: var(--eeg-space-8);
+  border-radius: var(--eeg-radius-control);
+  box-shadow: var(--eeg-shadow-message);
+}
+
+.app-message .el-message__content {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--eeg-font-message-family);
+  font-size: var(--eeg-font-body-size);
+  font-weight: 400;
+  line-height: var(--eeg-font-message-line);
+  letter-spacing: var(--eeg-font-message-tracking);
+  overflow-wrap: anywhere;
+}
+
+.app-message.el-message--success { --app-message-icon: url('../../assets/icons/message-success.svg'); }
+/* The service can be offline when its error icon is first displayed. */
+.app-message.el-message--error { --app-message-icon: url('../../assets/icons/message-error.svg?inline'); }
+.app-message.el-message--warning { --app-message-icon: url('../../assets/icons/message-warning.svg'); }
+.app-message.el-message--info { --app-message-icon: url('../../assets/icons/message-info.svg'); }
+
+.app-message .el-message__icon {
+  flex: none;
+  width: var(--eeg-icon-default);
+  height: var(--eeg-icon-default);
+  background: var(--app-message-icon) center / contain no-repeat;
+}
+
+.app-message .el-message__icon > svg { display: none; }
+
+.app-message .el-message__closeBtn {
+  flex: none;
+  width: var(--eeg-icon-large);
+  height: var(--eeg-icon-large);
+  border-radius: var(--eeg-radius-icon);
+}
+
+.app-message .el-message__closeBtn:hover { background-color: var(--eeg-color-dialog-message); }
+.app-message .el-message__closeBtn:active { background-color: var(--eeg-color-divider); }

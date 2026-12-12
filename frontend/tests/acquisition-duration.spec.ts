@@ -1,0 +1,111 @@
+import { expect, test, type Locator, type Page } from '@playwright/test'
+
+async function openParameters(page: Page) {
+  await page.goto('/#/login')
+  await page.getByLabel('账号', { exact: true }).fill('demo')
+  await page.getByLabel('密码', { exact: true }).fill('Demo123456')
+  await page.getByRole('button', { name: '登录工作站' }).click()
+  return page.getByRole('region', { name: '采集参数设置' })
+}
+
+async function openModes(panel: Locator) {
+  await panel.getByRole('combobox', { name: '采集模式', exact: true }).press('ArrowDown')
+}
+
+for (const width of [1280, 360]) {
+  test(`${width}px 采集时长在标签标注分钟，保留右侧步进按钮`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 })
+    const panel = await openParameters(page)
+    const minutes = panel.getByRole('spinbutton', { name: '采集时长（分钟）', exact: true })
+    const unlimited = panel.getByRole('textbox', { name: '采集时长', exact: true })
+    const row = panel.locator('.el-form-item').filter({ has: page.locator('#acquisition-minutes') })
+    await expect(unlimited).toBeDisabled()
+    await expect(unlimited).toHaveValue('不限制')
+    await expect(panel.getByText('手动采集', { exact: true })).toBeVisible()
+    await row.screenshot({ path: info.outputPath(`duration-manual-${width}.png`), animations: 'disabled' })
+    await openModes(panel)
+    await expect(page.getByRole('listbox').getByRole('option')).toHaveText(['手动采集', '自动采集'])
+    await page.getByRole('listbox').screenshot({ path: info.outputPath(`automatic-mode-options-${width}.png`), animations: 'disabled' })
+    await page.getByRole('option', { name: '自动采集', exact: true }).click()
+    const selectedMode = panel.getByText('自动采集', { exact: true })
+    await expect(selectedMode).toBeVisible()
+    await selectedMode.screenshot({ path: info.outputPath(`automatic-mode-selected-${width}.png`), animations: 'disabled' })
+    await expect(row.locator('label')).toHaveText('采集时长（分钟）')
+    await expect(row.locator('label').getByText('（分钟）', { exact: true })).toHaveCSS('white-space', 'nowrap')
+    await expect(minutes).toBeEnabled()
+    await minutes.scrollIntoViewIfNeeded()
+    const control = row.locator('.el-input-number')
+    await minutes.focus()
+    await expect(control).toHaveCSS('border-radius', '10px')
+    await row.screenshot({ path: info.outputPath(`duration-focused-${width}.png`), animations: 'disabled' })
+    const frame = (await control.locator('.el-input__wrapper').boundingBox())!
+    const increase = control.locator('.el-input-number__increase')
+    const decrease = control.locator('.el-input-number__decrease')
+    const up = (await increase.boundingBox())!, down = (await decrease.boundingBox())!
+    await expect(control.getByText('分钟', { exact: true })).toHaveCount(0)
+    expect(up.width).toBe(28)
+    expect(down.width).toBe(28)
+    expect(up.height).toBeGreaterThanOrEqual((frame.height - 2) / 2 - 1)
+    expect(down.height).toBeGreaterThanOrEqual((frame.height - 2) / 2 - 1)
+    expect(Math.abs(up.y - frame.y - 1)).toBeLessThanOrEqual(1)
+    expect(Math.abs(down.y + down.height - frame.y - frame.height + 1)).toBeLessThanOrEqual(1)
+    await increase.click()
+    await expect(minutes).toHaveValue('11')
+    await decrease.click()
+    await expect(minutes).toHaveValue('10')
+    await minutes.fill('99')
+    await minutes.press('Tab')
+    await increase.click()
+    await expect(minutes).toHaveValue('99')
+    await minutes.fill('0')
+    await minutes.press('Tab')
+    await expect(minutes).toHaveValue('1')
+    await minutes.fill('45')
+    await minutes.press('Tab')
+    await row.screenshot({ path: info.outputPath(`duration-auto-${width}.png`), animations: 'disabled' })
+    await openModes(panel)
+    await page.getByRole('option', { name: '手动采集', exact: true }).click()
+    await expect(unlimited).toBeDisabled()
+    await expect(unlimited).toHaveValue('不限制')
+    await expect(minutes).toHaveCount(0)
+    await openModes(panel)
+    await page.getByRole('option', { name: '自动采集', exact: true }).click()
+    await expect(minutes).toBeEnabled()
+    await expect(minutes).toHaveValue('45')
+    await row.screenshot({ path: info.outputPath(`duration-restored-${width}.png`), animations: 'disabled' })
+    await page.screenshot({ path: info.outputPath(`acquisition-no-title-${width}.png`), animations: 'disabled' })
+  })
+}
+
+test('手动采集显示禁用的不限时输入，内容区不重复显示页面标题', async ({ page }) => {
+  const panel = await openParameters(page)
+  await expect(panel).toBeVisible()
+  const main = page.getByRole('main', { name: '数据采集', exact: true })
+  await expect(main.getByRole('heading', { name: '数据采集', exact: true })).toHaveCount(0)
+  const duration = panel.getByRole('textbox', { name: '采集时长', exact: true })
+  await expect(duration).toHaveValue('不限制')
+  await expect(duration).toBeDisabled()
+})
+
+test('自动采集时长沿用可编辑参数框样式，步进箭头区无分隔线', async ({ page }) => {
+  const panel = await openParameters(page)
+  await openModes(panel)
+  await page.getByRole('option', { name: '自动采集', exact: true }).click()
+  const control = panel.locator('.acquisition-duration')
+  const wrapper = control.locator('.el-input__wrapper')
+  const standard = panel.getByRole('spinbutton', { name: '高截止频率', exact: true })
+  const standardStyle = await standard.evaluate(input => {
+    const frame = getComputedStyle(input.closest('.el-input__wrapper')!)
+    return { background: frame.backgroundColor, border: frame.boxShadow, color: getComputedStyle(input).color }
+  })
+  const minutes = control.getByRole('spinbutton')
+  await expect(minutes).toBeEditable()
+  await expect(wrapper).toHaveCSS('background-color', standardStyle.background)
+  await expect(wrapper).toHaveCSS('box-shadow', standardStyle.border)
+  await expect(minutes).toHaveCSS('color', standardStyle.color)
+  await expect(control.locator('.el-input-number__increase')).toHaveCSS('border-bottom-width', '0px')
+  for (const stepper of await control.getByRole('button').all()) {
+    await expect(stepper).toHaveCSS('border-left-width', '0px')
+    await expect(stepper).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  }
+})

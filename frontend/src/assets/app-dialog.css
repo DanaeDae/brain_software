@@ -1,0 +1,209 @@
+.client-dialog.el-dialog { --el-dialog-width: var(--eeg-dialog-small); box-sizing: border-box; }
+.client-dialog-wide.el-dialog { --el-dialog-width: var(--eeg-dialog-medium); }
+.client-dialog { border: 1px solid var(--eeg-color-divider); padding: 0; height: var(--app-dialog-height, auto); max-width: calc(100vw - 2 * var(--eeg-space-section)); max-height: calc(100dvh - 2 * var(--eeg-space-section)); border-radius: var(--eeg-radius-dialog); color: var(--eeg-color-text); box-shadow: var(--eeg-shadow-modal); }
+.client-dialog::backdrop { background: var(--eeg-color-overlay); }
+.client-dialog-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--eeg-color-divider); height: auto; min-height: 64px; padding: var(--eeg-space-panel) var(--eeg-space-section); background: var(--eeg-color-surface); gap: var(--eeg-space-panel); }
+.client-dialog-header h2 { font-weight: 600; font-size: var(--eeg-font-dialog-size); line-height: var(--eeg-font-dialog-line); }
+.client-dialog-title { display: flex; align-items: center; min-width: 0; gap: var(--eeg-space-8); }
+.dialog-actions { border-top: 1px solid var(--eeg-color-divider); display: flex; align-items: center; justify-content: flex-end; padding: var(--eeg-space-panel) var(--eeg-space-section); min-height: 64px; gap: var(--eeg-space-inline); flex-wrap: wrap; flex-shrink: 0; background: var(--eeg-color-surface); }
+.dialog-actions .client-button { min-width: 76px; min-height: var(--eeg-control-large); }
+.client-dialog.el-dialog { padding: 0; margin: auto; overflow: hidden; display: flex; flex-direction: column; }
+.client-dialog.el-dialog .el-dialog__header { padding: 0; margin: 0; flex-shrink: 0; }
+.client-dialog.el-dialog > .el-dialog__body { padding: 0; color: inherit; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.client-dialog.el-dialog > .el-dialog__footer { padding: var(--eeg-space-panel) var(--eeg-space-section); }
+.client-dialog-overlay { background: var(--eeg-color-overlay); }
+.client-dialog .icon-button.el-button { padding: 0; }
+
+/* Standard windowed shell. Fullscreen surfaces supply their own title bar. */
+.client-dialog:not(.is-fullscreen) {
+  border: 0;
+  padding: var(--eeg-space-20) var(--eeg-space-section);
+  background: var(--eeg-color-surface);
+  box-shadow: var(--eeg-shadow-dialog);
+  font-family: "Microsoft YaHei UI", var(--eeg-font-family);
+}
+.app-dialog-overlay {
+  background: var(--eeg-color-dialog-overlay);
+  backdrop-filter: blur(var(--eeg-space-4));
+}
+.client-dialog:not(.is-fullscreen) .client-dialog-header {
+  min-height: var(--eeg-space-24);
+  padding: 0 0 var(--eeg-space-12);
+  margin-bottom: var(--eeg-space-8);
+  border: 0;
+}
+.client-dialog:not(.is-fullscreen) .client-dialog-header h2 {
+  margin: 0;
+  color: var(--eeg-color-dialog-title);
+  font-weight: bold;
+  line-height: var(--eeg-font-control-line);
+  overflow-wrap: anywhere;
+}
+.client-dialog:not(.is-fullscreen) .client-dialog-header .icon-button {
+  width: var(--eeg-space-24);
+  height: var(--eeg-space-24);
+  color: var(--eeg-color-dialog-close);
+}
+.client-dialog:not(.is-fullscreen) .app-dialog-content {
+  padding: var(--eeg-space-12) 0;
+}
+.client-dialog:not(.is-fullscreen) > .dialog-actions {
+  min-height: 0;
+  padding: var(--eeg-space-20) 0 0;
+  border-top: 0;
+  gap: var(--eeg-space-12);
+}
+.client-dialog:not(.is-fullscreen) > .dialog-actions .el-button {
+  margin: 0;
+  min-width: 80px;
+  min-height: var(--eeg-control-height);
+  height: var(--eeg-control-height);
+  border-radius: var(--eeg-radius-panel);
+  padding: 0 var(--eeg-space-8);
+  font-size: var(--eeg-font-body-size);
+  font-weight: bold;
+  line-height: 1;
+}
+.client-dialog:not(.is-fullscreen) > .dialog-actions .el-button--default:not(.accent, .danger):enabled {
+  color: var(--eeg-color-dialog-secondary);
+  border-color: var(--eeg-color-dialog-border);
+}
+.client-dialog:not(.is-fullscreen) > .dialog-actions .accent:enabled {
+  background: var(--eeg-color-brand-500);
+  border-color: var(--eeg-color-brand-500);
+}
+.client-dialog:not(.is-fullscreen) > .dialog-actions .accent:hover:enabled {
+  background: var(--eeg-color-brand-700);
+  border-color: var(--eeg-color-brand-700);
+}
+.app-dialog-message {
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--eeg-space-8) var(--eeg-space-12);
+  min-height: var(--eeg-control-large);
+  display: grid;
+  place-items: center;
+  background: var(--eeg-color-dialog-message);
+  color: var(--eeg-color-text-strong);
+  font-size: var(--eeg-font-body-size);
+  line-height: var(--eeg-font-control-line);
+  letter-spacing: -0.2px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.client-dialog.record-detail-dialog .record-details {
+  padding: var(--eeg-space-20);
+  background: #F5F6F7;
+  border-radius: var(--eeg-radius-dialog);
+}
+.client-dialog.app-form-dialog {
+  --el-text-color-placeholder: var(--eeg-color-text-placeholder);
+}
+/* Let field focus rings extend into the existing dialog gutter. */
+.client-dialog.app-form-dialog > .el-dialog__body {
+  margin-inline: calc(-1 * var(--eeg-space-4));
+}
+.client-dialog.app-form-dialog > .el-dialog__body > .app-dialog-content {
+  padding-inline: var(--eeg-space-4);
+}
+.client-dialog.patient-form-dialog .patient-form-grid {
+  gap: var(--eeg-space-24) var(--eeg-space-16);
+}
+.client-dialog.app-form-dialog .el-form-item {
+  margin-bottom: 0;
+}
+.client-dialog.app-form-dialog .el-form-item__label {
+  margin-bottom: calc(var(--eeg-space-4) * 1.5);
+  color: var(--eeg-color-text-strong);
+  font-size: var(--eeg-font-body-size);
+  font-weight: bold;
+  line-height: 18px;
+}
+.client-dialog.app-form-dialog :is(.el-input, .el-textarea) {
+  --el-input-border-color: var(--eeg-color-input-border-mastergo);
+  --el-input-text-color: var(--eeg-color-text-strong);
+}
+.client-dialog.patient-form-dialog .app-date-input .el-input__prefix {
+  color: var(--eeg-color-text-strong);
+}
+.client-dialog.app-form-dialog .el-input__wrapper,
+.client-dialog.app-form-dialog .el-textarea__inner {
+  background: #FAFBFC;
+  border-radius: var(--eeg-radius-control);
+}
+.client-dialog.app-form-dialog .el-input__wrapper,
+.client-dialog.patient-form-dialog .el-date-editor.el-input {
+  min-height: var(--eeg-control-large);
+  height: var(--eeg-control-large);
+}
+.client-dialog.patient-form-dialog .el-textarea__inner {
+  height: 104px;
+  min-height: 104px;
+}
+.client-dialog.app-form-dialog > .dialog-actions .el-button {
+  padding-inline: var(--eeg-space-24);
+}
+.client-dialog.impedance-dialog .client-dialog-header {
+  border-bottom: 0;
+}
+.client-dialog.impedance-dialog .app-dialog-content {
+  display: flex;
+  flex-direction: column;
+}
+.client-dialog.impedance-dialog .impedance-content {
+  gap: var(--eeg-space-16);
+  padding: var(--eeg-space-20);
+  background: var(--eeg-color-dialog-message) url('./montage-editor-pattern.png') center / cover no-repeat;
+  border: 1px solid var(--eeg-color-brand-100);
+  border-radius: var(--eeg-radius-dialog);
+}
+.client-dialog.impedance-dialog .electrode-3d-viewport {
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  background: transparent;
+  box-shadow: none;
+}
+.client-dialog.impedance-dialog .electrode-3d-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  line-height: var(--eeg-font-caption-line);
+}
+.client-dialog.impedance-dialog .electrode-3d-reference {
+  grid-column: 2;
+  font-size: var(--eeg-font-caption-size);
+  text-align: center;
+}
+.client-dialog.impedance-dialog .electrode-3d-gesture-hint {
+  justify-self: end;
+  text-align: end;
+}
+@media (max-width: 640px) {
+  .client-dialog.impedance-dialog .electrode-3d-footer { grid-template-columns: minmax(0, 1fr); }
+  .client-dialog.impedance-dialog .electrode-3d-reference { grid-column: 1; }
+}
+.client-dialog.impedance-dialog .impedance-map {
+  --electrode-map-width: 100%;
+  --electrode-map-min-width: 0px;
+}
+
+.client-dialog .icon-button.el-button { border: 0; background: transparent; display: grid; place-items: center; border-radius: var(--eeg-radius-small); color: var(--eeg-color-secondary); width: var(--eeg-control-height); height: var(--eeg-control-height); flex-shrink: 0; }
+.client-dialog .icon-button.el-button:hover { background: var(--eeg-color-selected); }
+.client-dialog-header .app-icon,
+.client-dialog-header > .icon-button .el-icon { width: var(--eeg-icon-small); height: var(--eeg-icon-small); }
+.client-dialog-structured.el-dialog > .el-dialog__body { display: flex; flex-direction: column; overflow: hidden; }
+.app-dialog-content { min-height: 0; overflow: auto; padding: var(--eeg-space-section); }
+.client-dialog .app-dialog-content form { margin: 0; }
+@media (max-width: 959px) {
+  .client-dialog { max-width: calc(100vw - 2 * var(--eeg-space-panel)); max-height: calc(100dvh - 2 * var(--eeg-space-panel)); }
+  .client-dialog-header, .dialog-actions, .app-dialog-content { padding: var(--eeg-space-panel); }
+}
+
+.client-dialog.el-dialog.is-fullscreen { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+.client-dialog.is-fullscreen .el-dialog__body, .client-dialog.is-fullscreen .app-dialog-content { flex: 1; min-height: 0; }
+.record-playback-dialog.client-dialog { padding: 0; border: 0; border-radius: 0; background: #FFFFFF; }
+.record-playback-dialog.client-dialog .client-dialog-header { min-height: var(--eeg-titlebar-height-mastergo); padding: var(--eeg-space-16) var(--eeg-space-24); border-bottom: 0; background: #434958; color: #FFFFFF; }
+.record-playback-dialog.client-dialog .client-dialog-header h2 { color: #FFFFFF; font-size: var(--eeg-font-size-18); line-height: var(--eeg-font-control-line); }
+.record-playback-dialog.client-dialog .client-dialog-header .icon-button.el-button { color: rgba(255, 255, 255, .8); }
+.record-playback-dialog.client-dialog .client-dialog-header .icon-button.el-button:hover { color: #FFFFFF; background: rgba(255, 255, 255, .16); }

@@ -1,0 +1,30 @@
+{
+  "name": "@digital-eeg/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "prebuild": "node ../scripts/ui-tokens.mjs --check"
+  },
+  "dependencies": {
+    "element-plus": "^2.14.7",
+    "pdfjs-dist": "5.4.624",
+    "three": "^0.187.0",
+    "vue": "^3.5.44",
+    "vue-router": "^4.6.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.4",
+    "vue-tsc": "^3.1.0"
+  }
+}

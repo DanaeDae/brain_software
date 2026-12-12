@@ -1,0 +1,256 @@
+/* Element Plus adapter. Typography and dimensions come from the design tokens. */
+:root {
+  --el-color-primary: var(--eeg-color-primary);
+  --el-color-primary-light-3: var(--eeg-color-primary-light-3);
+  --el-color-primary-light-5: var(--eeg-color-primary-light-5);
+  --el-color-primary-light-7: var(--eeg-color-primary-light-7);
+  --el-color-primary-light-8: var(--eeg-color-primary-light-8);
+  --el-color-primary-light-9: var(--eeg-color-selected);
+  --el-color-primary-dark-2: var(--eeg-color-active);
+  --el-color-danger: var(--eeg-color-error);
+  --el-color-success: var(--eeg-color-success);
+  --el-color-warning: var(--eeg-color-warning);
+  --el-text-color-primary: var(--eeg-color-text);
+  --el-text-color-regular: var(--eeg-color-text);
+  --el-text-color-secondary: var(--eeg-color-secondary);
+  --el-text-color-placeholder: var(--eeg-color-tertiary);
+  --el-text-color-disabled: var(--eeg-color-disabled);
+  --el-border-color: var(--eeg-color-border);
+  --el-border-color-light: var(--eeg-color-divider);
+  --el-border-color-lighter: var(--eeg-color-divider);
+  --el-fill-color-light: var(--eeg-color-subtle);
+  --el-disabled-bg-color: var(--eeg-color-disabled-bg);
+  --el-disabled-text-color: var(--eeg-color-disabled);
+  --el-font-family: var(--eeg-font-family);
+  --el-font-size-base: var(--eeg-font-body-size);
+  --el-font-size-small: var(--eeg-font-body-size);
+  --el-font-size-extra-small: var(--eeg-font-body-size);
+  --el-border-radius-base: var(--eeg-radius-small);
+  --el-component-size: var(--eeg-control-height);
+  --el-component-size-small: var(--eeg-control-height);
+  --el-component-size-large: var(--eeg-control-large);
+}
+.el-button + .el-button { margin-left: 0; }
+.el-button > span { display: inline-flex; align-items: center; justify-content: center; gap: var(--eeg-space-inline); }
+.el-button, .el-input, .el-textarea, .el-checkbox__label, .el-radio__label,
+.el-select__wrapper, .el-input__inner, .el-textarea__inner, .el-select-dropdown__item,
+.el-select-group__title { font-size: var(--eeg-font-body-size); }
+
+/* Theme Chalk hardcodes font sizes on some size modifiers. Keep density and text size independent. */
+:root .el-button--small,
+:root .el-input:is(.el-input--small, .el-input--large),
+:root .el-select:is(.el-select--small, .el-select--large) .el-select__wrapper,
+:root .el-radio:is(.el-radio--small, .el-radio--large) .el-radio__label,
+:root .el-radio.is-bordered:is(.el-radio--small, .el-radio--large) .el-radio__label,
+:root .el-checkbox:is(.el-checkbox--small, .el-checkbox--large) .el-checkbox__label,
+:root .el-checkbox.is-bordered:is(.el-checkbox--small, .el-checkbox--large) .el-checkbox__label,
+:root .el-radio-button--small .el-radio-button__inner,
+:root .el-checkbox-button--small .el-checkbox-button__inner,
+:root .el-dropdown-menu--small .el-dropdown-menu__item,
+:root .el-descriptions--small .el-descriptions__body .el-descriptions__table .el-descriptions__cell,
+:root .el-switch--small,
+:root .el-switch--small .el-switch__label,
+:root .el-switch--small .el-switch__label *,
+:root .el-switch .el-switch__core .el-switch__inner-wrapper {
+  font-size: var(--eeg-font-body-size);
+}
+:root .el-form-item { --font-size: var(--eeg-font-body-size); }
+:root .el-tag { --el-tag-font-size: var(--eeg-font-body-size); }
+:root .el-pagination {
+  --el-pagination-font-size: var(--eeg-font-body-size);
+  --el-pagination-font-size-small: var(--eeg-font-body-size);
+}
+.el-button--primary { --el-button-hover-bg-color: var(--eeg-color-hover); --el-button-hover-border-color: var(--eeg-color-hover); --el-button-active-bg-color: var(--eeg-color-active); }
+.client-button.el-button { height: auto; min-height: var(--eeg-control-large); }
+.client-account .el-button { height: auto; min-height: var(--eeg-control-height); }
+.el-input.el-input, .el-textarea.el-textarea { --el-input-border-color: var(--eeg-color-input-border); }
+.client-workstation .el-input__inner, .client-dialog .el-input__inner, .login-content .el-input__inner { border: 0; border-radius: 0; padding: 0; min-height: 0; height: 100%; background: transparent; box-shadow: none; }
+.client-workstation .el-input, .client-dialog .el-input, .client-dialog .el-select { width: 100%; }
+.client-workstation .el-input__wrapper, .client-dialog .el-input__wrapper, .client-workstation .el-select__wrapper, .client-dialog .el-select__wrapper { padding: 0 var(--eeg-space-12); min-height: var(--eeg-control-large); border-radius: var(--eeg-radius-panel); }
+.el-select { --el-border-color: var(--eeg-color-input-border); }
+.el-input__wrapper:focus-within, .el-select__wrapper.is-focused { outline: 2px solid var(--eeg-color-primary); outline-offset: 2px; }
+.el-input__inner:focus-visible { outline: none; }
+/* Draw one rounded focus ring above numeric stepper buttons, including in dialogs. */
+.el-input-number { --el-border-radius-base: var(--eeg-radius-panel); border-radius: var(--eeg-radius-panel); }
+.el-input-number .el-input__wrapper { border-radius: var(--eeg-radius-panel); }
+.el-input-number .el-input .el-input__wrapper:focus-within { outline: none; box-shadow: none; }
+.el-input-number:not(.is-disabled):focus-within::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: 0 0 0 2px var(--eeg-color-primary) inset; pointer-events: none; }
+.app-input { font-family: "Microsoft YaHei UI", var(--eeg-font-family); }
+.app-input .el-input__wrapper { min-height: var(--eeg-control-large); }
+.app-input .el-input__wrapper, .app-input .el-textarea__inner, .app-input.el-input-number {
+  border-radius: var(--eeg-radius-control);
+}
+.app-input.el-input-number { --el-border-radius-base: var(--eeg-radius-control); }
+.app-input.el-input-number.is-controls-right :is(.el-input-number__increase, .el-input-number__decrease) {
+  --el-input-number-controls-height: calc(var(--eeg-control-large) / 2 - 1px);
+}
+.app-input--search:not(.is-disabled) .el-input__wrapper { background: var(--eeg-color-surface-mastergo); }
+.app-field-focus.el-input:not(.is-disabled) .el-input__wrapper:focus-within,
+.app-field-focus.el-date-editor.is-focus:not(.is-disabled) .el-input__wrapper,
+.app-field-focus.app-date-range:not(.is-disabled):focus-within,
+.app-field-focus.el-textarea:not(.is-disabled) .el-textarea__inner:focus,
+.app-field-focus.el-select .el-select__wrapper.is-focused,
+.app-field-focus.el-input-number:not(.is-disabled):focus-within::after {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--field-focus-stroke, var(--eeg-color-brand-500)) inset,
+    0 0 0 2px var(--field-focus-ring, rgb(42 110 233 / 20%));
+}
+.el-form-item.is-error .app-field-focus,
+.app-field-focus.el-date-editor:has(input:invalid),
+.app-input:is([aria-invalid="true"], :has([aria-invalid="true"])) {
+  --field-focus-stroke: var(--eeg-color-error);
+  --field-focus-ring: var(--eeg-color-error-bg);
+}
+
+.filter-fields > .el-input, .filter-fields > .app-date-input { margin-bottom: var(--eeg-space-panel); }
+.filter-fields > .app-date-input:last-of-type { margin-bottom: 0; }
+.app-date-input { width: 100%; min-width: 0; }
+.date-input-error { color: var(--eeg-color-error); font-size: var(--eeg-font-body-size); line-height: var(--eeg-font-body-line); margin-top: var(--eeg-space-4); }
+.client-dialog .el-textarea__inner { padding: var(--eeg-space-8) var(--eeg-space-12); }
+.patient-form-grid > div { min-width: 0; }
+.client-dialog .patient-form, .patient-filters.el-form { margin: 0; }
+.el-picker-panel { font-family: var(--eeg-font-family); }
+.el-select-dropdown__item { min-height: var(--eeg-control-height); line-height: var(--eeg-control-height); }
+.login-form { margin-top: var(--eeg-space-32); }
+.login-content .el-input__wrapper { padding: 0 var(--eeg-space-12); height: var(--eeg-control-large); border-radius: var(--eeg-radius-panel); background: var(--eeg-color-surface); }
+.login-content .el-input:has([aria-invalid="true"]) .el-input__wrapper:not(:focus-within) { box-shadow: 0 0 0 1px var(--eeg-color-error) inset; }
+.login-content .remember-control { height: auto; }
+.login-content .remember-control .el-checkbox__label {
+  font-size: var(--eeg-font-size-18);
+  line-height: var(--eeg-font-size-16);
+  color: var(--eeg-color-secondary);
+}
+.login-content .primary-button.el-button { height: var(--eeg-control-large); }
+.login-content .login-button > span { gap: var(--eeg-space-inline); font-size: var(--eeg-font-body-size); }
+.el-checkbox__inner, .el-radio__inner { width: 16px; height: 16px; }
+.el-checkbox__label, .el-radio__label { padding-left: var(--eeg-space-inline); }
+.el-checkbox, .el-radio { min-height: var(--eeg-control-height); }
+
+/* Browser autofill paints its own background; cover it with the input surface. */
+.login-content .el-input__inner:is(:autofill, :-webkit-autofill),
+.client-dialog .el-input__inner:is(:autofill, :-webkit-autofill) {
+  height: calc(100% - 2px);
+  box-shadow: 0 0 0 var(--eeg-control-large) var(--eeg-color-surface) inset;
+  -webkit-text-fill-color: var(--eeg-color-text);
+  caret-color: var(--eeg-color-text);
+}
+
+.el-select-dropdown__item.is-selected { color: var(--eeg-color-primary-text); }
+
+/* Standard components preserve the existing workstation layout and Tokens. */
+.el-form-item { margin-bottom: var(--eeg-space-16); min-width: 0; }
+.el-form-item__label { font-size: var(--eeg-font-body-size); color: var(--eeg-color-text); line-height: var(--eeg-font-body-line); }
+.el-form--label-top .el-form-item__label { margin-bottom: var(--eeg-space-8); padding: 0; height: auto; }
+.el-form-item__content { min-width: 0; line-height: var(--eeg-font-body-line); }
+.el-form-item__error { font-size: var(--eeg-font-body-size); line-height: var(--eeg-font-body-line); position: static; padding-top: var(--eeg-space-4); }
+.el-form-item__content > .el-input, .el-form-item__content > .el-select, .el-form-item__content > .el-input-number { width: 100%; }
+.field.el-form-item { display: block; }
+.el-empty { --el-empty-padding: var(--eeg-space-24) 0; }
+.el-empty__description, .el-empty__description p { font-size: var(--eeg-font-body-size); line-height: var(--eeg-font-body-line); }
+.pane-empty .el-empty__description { display: grid; gap: var(--eeg-space-8); }
+.el-descriptions { --el-descriptions-item-bordered-label-background: var(--eeg-color-subtle); font-size: var(--eeg-font-body-size); }
+.el-descriptions__body { background: transparent; }
+.el-descriptions__cell { font-size: var(--eeg-font-body-size); line-height: var(--eeg-font-body-line); overflow-wrap: anywhere; }
+.el-descriptions__label:not(.is-bordered-label) { color: var(--eeg-color-secondary); }
+.el-alert { font-size: var(--eeg-font-body-size); }
+.el-alert__title, .el-alert__description { font-size: var(--eeg-font-body-size); line-height: var(--eeg-font-body-line); }
+.el-alert__content { min-width: 0; overflow-wrap: anywhere; }
+.el-alert__description { margin: 0; }
+.el-button.window-control, .el-button.login-window-close { padding: 0; }
+.window-control > span, .login-window-close > span { gap: 0; }
+.workstation-menu.el-menu { border: 0; min-width: 0; background: transparent; --el-menu-bg-color: transparent; --el-menu-text-color: var(--eeg-color-secondary); --el-menu-active-color: var(--eeg-color-primary-text); --el-menu-hover-bg-color: var(--eeg-color-selected); }
+.workstation-menu .el-menu-item.nav-entry { display: flex; height: auto; min-height: var(--eeg-nav-item-height); padding: var(--eeg-space-8) var(--eeg-space-12); line-height: var(--eeg-font-body-line); font-size: var(--eeg-font-body-size); white-space: normal; }
+.workstation-menu .el-menu-item.is-active { background: var(--eeg-color-surface); }
+.el-button.nav-entry { height: auto; min-height: var(--eeg-nav-item-height); }
+.el-button.nav-entry > span { justify-content: flex-start; width: 100%; }
+.flow-steps > .el-steps { flex: 1; min-width: calc(var(--eeg-layout-patient-min) + var(--eeg-space-40) * 2); width: 100%; }
+.flow-steps .el-step { min-width: 0; }
+.flow-steps .el-step__title { font-size: var(--eeg-font-body-size); }
+.flow-steps .el-step__icon { width: var(--eeg-space-24); height: var(--eeg-space-24); font-size: var(--eeg-font-body-size); }
+.flow-steps .el-step__head.is-wait { color: var(--eeg-color-secondary); border-color: var(--eeg-color-divider); }
+.flow-steps .el-step__head.is-process { color: var(--eeg-color-primary); border-color: var(--eeg-color-primary); }
+.flow-steps .el-step__line { background-color: var(--eeg-color-divider); }
+.flow-step.el-button { padding: var(--eeg-space-4); min-height: var(--eeg-control-height); height: auto; font: inherit; color: var(--eeg-color-secondary); }
+.flow-step.el-button.is-current { color: var(--eeg-color-primary-text); font-weight: 600; }
+.patient-search .el-input__inner { border: 0; padding: 0; background: transparent; box-shadow: none; height: 100%; }
+.device-list .el-table__cell { height: var(--eeg-table-row); padding: 0; }
+.device-list .el-table__body tr.is-selected > td { background: var(--eeg-color-selected); }
+.configuration-facts.el-descriptions, .patient-facts.el-descriptions, .settings-info-grid.el-descriptions { display: block; margin-top: var(--eeg-space-16); }
+.configuration-facts .el-descriptions__label, .patient-facts .el-descriptions__label { display: inline-block; min-width: calc(var(--eeg-space-44) * 2); }
+.system-information-values .el-descriptions__content { white-space: pre-line; user-select: text; }
+.el-message-box { max-width: calc(100vw - var(--eeg-space-32)); }
+
+.data-filters > .el-form { display: flex; flex-direction: column; flex: 1; min-height: 0; margin: 0; }
+.data-filters .data-filter-grid { flex: 1; min-height: 0; overflow: auto; }
+.data-filter-grid .el-form-item { margin-bottom: 0; }
+.data-filters .filter-actions { flex-shrink: 0; }
+.window-controls .el-button.window-control, .login-window-toolbar .el-button.login-window-close { background: transparent; border: 0; box-shadow: none; }
+
+/* Keep destructive controls on the standard Element Plus Danger palette. */
+.el-button.danger {
+  --el-color-danger: var(--eeg-color-danger-button);
+  --el-color-danger-light-3: var(--eeg-color-danger-button-hover);
+  --el-color-danger-dark-2: var(--eeg-color-danger-button-active);
+  --el-color-danger-light-5: var(--eeg-color-danger-button-disabled);
+  color: var(--el-button-text-color);
+  background: var(--el-button-bg-color);
+  border-color: var(--el-button-border-color);
+}
+.el-button.danger:hover:not(:disabled), .el-button.danger:focus-visible:not(:disabled) {
+  color: var(--el-button-hover-text-color);
+  background: var(--el-button-hover-bg-color);
+  border-color: var(--el-button-hover-border-color);
+}
+.el-button.danger:active:not(:disabled) {
+  color: var(--el-button-active-text-color);
+  background: var(--el-button-active-bg-color);
+  border-color: var(--el-button-active-border-color);
+}
+.el-button.danger:disabled {
+  color: var(--el-button-disabled-text-color);
+  background: var(--el-button-disabled-bg-color);
+  border-color: var(--el-button-disabled-border-color);
+}
+
+.record-actions .el-button.danger { height: var(--eeg-control-height); padding: 0 var(--eeg-space-8); }
+.record-actions .el-button.danger .app-icon { width: var(--eeg-icon-small); height: var(--eeg-icon-small); }
+
+/* Disabled controls keep an Element Plus tooltip trigger without becoming clickable. */
+.button-tooltip-trigger { display: inline-flex; align-items: center; vertical-align: middle; }
+.button-tooltip-trigger button:disabled { pointer-events: none; }
+.button-tooltip-block { width: 100%; }
+.button-tooltip-block > button { width: 100%; }
+.button-tooltip.el-popper { max-width: min(var(--eeg-layout-detail), calc(100vw - var(--eeg-space-panel) * 2)); font-family: var(--eeg-font-family); font-size: var(--eeg-font-body-size); line-height: var(--eeg-font-body-line); overflow-wrap: anywhere; }
+
+.mastergo-login-layout .login-form {
+  /* The 12px design inset starts inside the 1px stroke drawn with box-shadow. */
+  --login-input-inline-padding: 13px;
+  --login-input-border: #DFDFE4;
+  --login-placeholder-color: #9CA3AF;
+  font-family: "Microsoft YaHei UI", var(--eeg-font-family);
+}
+.mastergo-login-layout .login-content .el-input__wrapper {
+  min-height: var(--eeg-control-login);
+  height: var(--eeg-control-login);
+  padding: 0 var(--login-input-inline-padding, var(--eeg-space-12));
+  border-radius: var(--eeg-radius-panel);
+  background: var(--eeg-color-surface);
+  box-shadow: 0 0 0 1px var(--login-input-border, var(--eeg-color-input-border)) inset;
+}
+.mastergo-login-layout .login-content .el-input__inner { font-size: var(--eeg-font-size-18); line-height: var(--eeg-font-control-line); }
+.mastergo-login-layout .login-content .el-input__inner::placeholder { color: var(--login-placeholder-color, var(--eeg-color-text-placeholder)); }
+.mastergo-login-layout .login-content .login-button,
+.mastergo-login-layout .login-content .primary-button.el-button {
+  min-height: 54px;
+  height: 54px;
+  border: 0;
+  border-radius: 100px;
+  background: #000;
+  color: var(--eeg-color-inverse);
+  font-size: var(--eeg-font-size-18);
+  line-height: var(--eeg-font-control-line);
+  letter-spacing: 4px;
+}
+.mastergo-login-layout .login-content .login-button > span { font-size: inherit; }
+.mastergo-login-layout .login-content .login-button:hover:not(:disabled),
+.mastergo-login-layout .login-content .primary-button.el-button:hover:not(:disabled) { background: #1F2434; }

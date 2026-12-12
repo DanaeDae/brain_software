@@ -1,0 +1,121 @@
+.task-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--eeg-space-8);
+}
+
+.task-progress-icon {
+  position: relative;
+  flex: 0 0 var(--eeg-space-48);
+  height: var(--eeg-space-48);
+  overflow: hidden;
+  border-radius: var(--eeg-radius-control);
+}
+
+.task-progress-icon--export {
+  background: linear-gradient(135deg, #2c6bff, #6aa8ff);
+}
+
+.task-progress-icon--report {
+  background: linear-gradient(147.95deg, #2ad85b 11.223%, #4fd2b8 88.769%);
+}
+
+.task-progress-icon > .task-progress-base.app-icon {
+  position: absolute;
+  inset: var(--eeg-space-8) auto auto var(--eeg-space-8);
+  width: var(--eeg-space-32);
+  height: var(--eeg-space-32);
+}
+
+.task-progress-icon > .task-progress-overlay.app-icon {
+  position: absolute;
+}
+
+.task-progress-icon--export > .task-progress-overlay.app-icon {
+  top: 22px;
+  left: var(--eeg-space-24);
+  width: var(--eeg-space-16);
+  height: 18px;
+}
+
+.task-progress-icon--report > .task-progress-overlay.app-icon {
+  top: 21px;
+  left: 21px;
+  width: 22px;
+  height: 22px;
+}
+
+.task-progress-icon--export.is-active > .task-progress-overlay {
+  animation: task-export-arrow-move 2s infinite, task-export-arrow-fade 2s linear infinite;
+}
+
+.task-progress-icon--report.is-active > .task-progress-overlay {
+  animation: task-report-search 2s infinite;
+}
+
+@keyframes task-export-arrow-move {
+  from {
+    transform: translateY(-22px);
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  to { transform: translateY(6.8px); }
+}
+
+@keyframes task-export-arrow-fade {
+  0%, 90%, 100% { opacity: 0; }
+  10% { opacity: 1; }
+}
+
+@keyframes task-report-search {
+  0%, 1.67% {
+    transform: translate(0, 0);
+    animation-timing-function: cubic-bezier(0.66, 0, 0.34, 1);
+  }
+  34.4% {
+    transform: translate(-15.6px, -15.6px);
+    animation-timing-function: cubic-bezier(0.66, 0, 0.34, 1);
+  }
+  67.2% {
+    transform: translateX(-15.8px);
+    animation-timing-function: cubic-bezier(0.66, 0, 0.34, 1);
+  }
+  100% { transform: translate(0, 0); }
+}
+
+.task-progress .el-progress {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-progress .el-progress-bar__outer {
+  background: var(--eeg-color-brand-100);
+}
+
+.task-progress .el-progress:not(.is-exception) .el-progress-bar__inner {
+  background: linear-gradient(90deg, #3370ff, #83ecff);
+}
+
+.task-progress .el-progress__text {
+  min-width: 0;
+  margin-inline-start: var(--eeg-space-8);
+  color: var(--eeg-color-text-muted);
+}
+
+.task-progress-percent {
+  font-size: var(--eeg-font-body-size);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.task-progress--report .el-progress-bar__inner {
+  transition: none;
+}
+
+.task-progress-dialog.client-dialog:not(.is-fullscreen) > .dialog-actions .el-button {
+  padding-inline: var(--eeg-space-24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-progress-icon.is-active > .task-progress-overlay { animation: none; }
+  .task-progress .el-progress-bar__inner { transition: none; }
+}

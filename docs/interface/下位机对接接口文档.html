@@ -1,0 +1,1986 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AB-32 上位机 API</title>
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ffffff; --bg-soft:#f6f8fa; --ink:#1f2328; --ink-2:#59636e;
+    --line:#d1d9e0; --line-soft:#eaeef2; --accent:#0969da; --accent-bg:#ddf4ff;
+    --code-bg:#f6f8fa; --code-ink:#1f2328; --sidebar:#f6f8fa;
+    --note:#0969da; --note-bg:#ddf4ff; --tip:#1a7f37; --tip-bg:#dafbe1;
+    --warn:#9a6700; --warn-bg:#fff8c5; --danger:#cf222e; --danger-bg:#ffebe9;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      color-scheme:dark;
+      --bg:#0d1117; --bg-soft:#161b22; --ink:#e6edf3; --ink-2:#8b949e;
+      --line:#30363d; --line-soft:#21262d; --accent:#4493f8; --accent-bg:#121d2f;
+      --code-bg:#161b22; --code-ink:#e6edf3; --sidebar:#0d1117;
+      --note:#4493f8; --note-bg:#121d2f; --tip:#3fb950; --tip-bg:#0f2417;
+      --warn:#d29922; --warn-bg:#2b2111; --danger:#f85149; --danger-bg:#2d1214;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",
+       "PingFang SC","Microsoft YaHei",sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,monospace;
+       font-size:.86em;background:var(--code-bg);border:1px solid var(--line-soft);
+       border-radius:5px;padding:.1em .35em}
+  pre{position:relative;background:var(--code-bg);border:1px solid var(--line);
+      border-radius:8px;padding:14px 16px;overflow:auto;margin:14px 0}
+  pre code{background:none;border:0;padding:0;font-size:.82rem;line-height:1.6;
+      color:var(--code-ink);white-space:pre}
+  .copy{position:absolute;top:8px;right:8px;font:12px/1 ui-monospace,monospace;
+      color:var(--ink-2);background:var(--bg);border:1px solid var(--line);
+      border-radius:6px;padding:4px 8px;cursor:pointer;opacity:0;transition:.15s}
+  pre:hover .copy{opacity:1}
+  .copy:hover{color:var(--ink)}
+
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;
+      padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+  header img{height:22px;width:auto;display:block}
+  header .logo-dark{display:none}
+  @media (prefers-color-scheme:dark){header .logo-light{display:none}
+      header .logo-dark{display:block}}
+  header .title{font-weight:600;font-size:.95rem}
+  header .ver{font:12px ui-monospace,monospace;color:var(--ink-2);
+      border:1px solid var(--line);border-radius:20px;padding:1px 8px}
+  header .spacer{flex:1}
+  header button{font:13px inherit;color:var(--ink-2);background:var(--bg);
+      border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+  header button:hover{color:var(--ink);border-color:var(--ink-2)}
+
+  .layout{display:flex;max-width:1240px;margin:0 auto}
+  aside{width:250px;flex:0 0 250px;padding:18px 12px 60px;border-right:1px solid var(--line);
+      background:var(--sidebar);min-height:calc(100vh - 44px)}
+  aside input{width:100%;padding:6px 10px;margin-bottom:12px;background:var(--bg);
+      border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:13px}
+  .nav-group{margin-bottom:16px}
+  .nav-title{font:600 11px/1 ui-monospace,monospace;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--ink-2);padding:0 10px 6px}
+  .nav-item{display:block;padding:5px 10px;border-radius:6px;color:var(--ink);
+      font-size:13.5px}
+  .nav-item:hover{background:var(--line-soft);text-decoration:none}
+  .nav-item.active{background:var(--accent-bg);color:var(--accent);font-weight:600}
+  main{flex:1;min-width:0;padding:26px 40px 90px}
+  .page{max-width:820px}
+  .page[hidden]{display:none}
+
+  h1{font-size:1.9rem;line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}
+  h2{font-size:1.3rem;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line-soft)}
+  h3{font-size:1.05rem;margin:22px 0 8px}
+  h4{font-size:.95rem;margin:18px 0 6px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:24px}
+  li{margin:4px 0}
+  hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+  blockquote{margin:14px 0;padding:2px 14px;border-left:3px solid var(--line);color:var(--ink-2)}
+  .table-wrap{overflow-x:auto;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--bg-soft);font-weight:600}
+
+  .alert{margin:16px 0;padding:10px 14px;border-left:3px solid;border-radius:0 6px 6px 0;
+      font-size:14px}
+  .alert-title{font-weight:600;margin-bottom:2px}
+  .alert.note{background:var(--note-bg);border-color:var(--note)}
+  .alert.tip{background:var(--tip-bg);border-color:var(--tip)}
+  .alert.important{background:var(--note-bg);border-color:var(--note)}
+  .alert.warning{background:var(--warn-bg);border-color:var(--warn)}
+  .alert.caution{background:var(--danger-bg);border-color:var(--danger)}
+  .alert p{margin:4px 0}
+
+  details{margin:14px 0;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+  summary{cursor:pointer;font-weight:600;color:var(--ink-2)}
+
+  @media (max-width:820px){
+    .layout{display:block}
+    aside{width:auto;border-right:0;border-bottom:1px solid var(--line);min-height:0}
+    main{padding:20px}
+    header .title{font-size:.85rem}
+  }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo-light" src="data:image/png;base64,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" alt="Yanshi">
+  <img class="logo-dark" src="data:image/png;base64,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" alt="">
+  <span class="title">AB-32 上位机 API</span>
+  <span class="ver">v1.0.0</span>
+  <span class="spacer"></span>
+  <button id="theme" title="切换主题">主题</button>
+</header>
+
+<div class="layout">
+  <aside>
+    <input id="filter" placeholder="过滤目录…" autocomplete="off">
+    <nav id="nav">
+<div class="nav-group"><div class="nav-title">开始</div>
+<a class="nav-item" data-page="overview" href="#overview">概览</a>
+<a class="nav-item" data-page="quickstart" href="#quickstart">Quickstart</a>
+</div>
+<div class="nav-group"><div class="nav-title">协议</div>
+<a class="nav-item" data-page="discovery" href="#discovery">设备发现</a>
+<a class="nav-item" data-page="data-stream" href="#data-stream">数据通道</a>
+<a class="nav-item" data-page="commands" href="#commands">命令</a>
+</div>
+<div class="nav-group"><div class="nav-title">参考</div>
+<a class="nav-item" data-page="http-api" href="#http-api">HTTP 接口</a>
+<a class="nav-item" data-page="openapi" href="#openapi">OpenAPI</a>
+<a class="nav-item" data-page="example" href="#example">示例代码</a>
+</div>
+<div class="nav-group"><div class="nav-title">其它</div>
+<a class="nav-item" data-page="troubleshooting" href="#troubleshooting">排障</a>
+<a class="nav-item" data-page="changelog" href="#changelog">更新记录</a>
+</div>
+    </nav>
+  </aside>
+  <main id="main">
+<section class="page" id="page-overview">
+<h1 id="overview:ab-32-上位机-api">AB-32 上位机 API</h1>
+<p>AB-32 是一块 32 通道、1000 SPS 的无线 EEG 采集板。这个目录写给要做上位机的人： 怎么找到设备、怎么建数据通道、怎么解析数据、怎么改配置。</p>
+<p>只想先跑起来的话，直接看 <a href="#quickstart">Quickstart</a>。</p>
+<h2 id="overview:环境">环境</h2>
+<ul><li>AB-32 设备，固件 v1.0.0；支持 250 / 500 / 1000 SPS，最高 1000 SPS</li><li>电脑和设备在同一个局域网（ESP32-C5 支持 2.4 GHz / 5 GHz，STA 默认双频自动； 设备自建的配网热点默认走 2.4 GHz）</li><li>Python 3.8+（示例只用标准库，不需要 <code>pip install</code>）</li></ul>
+<h2 id="overview:一分钟版本">一分钟版本</h2>
+<pre class="lang-python"><code>import json, socket, urllib.request
+
+DEVICE_IP = "192.168.1.100"   # 设备地址
+LOCAL_IP  = "192.168.1.50"    # 本机在同一网段的地址
+PORT      = 7000
+
+# 局域网设备要绕过系统代理，否则装了 Clash/VPN 时每个请求会卡 20 秒
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+def http(method, path, body=None):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(
+        f"http://{DEVICE_IP}{path}", data=data, method=method,
+        headers={"Content-Type": "application/json"} if data else {})
+    with opener.open(req, timeout=5) as r:
+        return r.read().decode()
+
+srv = socket.socket()
+srv.bind(("0.0.0.0", PORT))
+srv.listen(1)
+
+http("POST", "/tcp", {"ip": LOCAL_IP, "port": PORT, "latency": 10})
+conn, _ = srv.accept()
+http("GET", "/stream/start")
+
+buf, groups = b"", {}
+while True:
+    chunk = conn.recv(4096)
+    if not chunk:
+        break
+    buf += chunk
+    while len(buf) &gt;= 33:
+        pkt, buf = buf[:33], buf[33:]
+        if pkt[0] != 0xA0:
+            continue
+        sn = pkt[1]
+        chans = [int.from_bytes(pkt[2+i*3:5+i*3], "big", signed=True) for i in range(8)]
+        groups.setdefault(sn, []).extend(chans)
+        if len(groups[sn]) == 32:
+            print(groups.pop(sn)[:4], "...")   # 32 个原始计数</code></pre>
+<h2 id="overview:文档索引">文档索引</h2>
+<div class="table-wrap"><table><thead><tr><th>文档</th><th>内容</th></tr></thead><tbody><tr><td><a href="#quickstart">Quickstart</a></td><td>从零跑通第一个采集会话</td></tr><tr><td><a href="#discovery">设备发现</a></td><td>SSDP 搜索与设备描述</td></tr><tr><td><a href="#data-stream">数据通道</a></td><td>TCP 连接、33 字节帧格式、样本组装</td></tr><tr><td><a href="#http-api">HTTP 接口</a></td><td>端点参考、请求/响应示例</td></tr><tr><td><a href="#commands">命令</a></td><td>命令语法、通道设置、板模式</td></tr><tr><td><a href="#troubleshooting">排障</a></td><td>连不上、收不到数据、幅值不对</td></tr><tr><td><a href="api/examples/ns32_client.py">示例代码</a></td><td>完整可运行的 Python 客户端</td></tr><tr><td><a href="api/openapi.yaml">OpenAPI</a></td><td>机器可读的 HTTP 接口描述（OpenAPI 3.1.0）</td></tr></tbody></table></div>
+<h2 id="overview:兼容性">兼容性</h2>
+<div class="table-wrap"><table><thead><tr><th>文档版本</th><th>固件</th><th>说明</th></tr></thead><tbody><tr><td>1.2.0</td><td>v1.0.0（2026-11-16 构建，C5V2）</td><td>ch17–32 逐通道配置可用；新增 <code>K</code> 诊断命令；修复配网 SSID 为 <code>WIFI_00000000</code></td></tr><tr><td>1.1.0</td><td>v1.0.0（AB-32 定制版）</td><td>标识改为 AB-32 / AB_EEG / YanShiTech；补充 OTA、<code>/battery</code></td></tr><tr><td>1.0.0</td><td>v1.0.0</td><td>全部接口已在真机上验证</td></tr></tbody></table></div>
+<p>设备版本可以在 <code>GET /all</code> 的 <code>version</code> 和 <code>build_time</code> 里看到。</p>
+<h2 id="overview:几个容易踩的坑">几个容易踩的坑</h2>
+<ul><li><b>连接方向是反的</b>：上位机先监听 TCP，设备连回来。</li><li><b><code>v</code> 和 <code>V</code> 不是一回事</b>：<code>V</code> 查版本，<code>v</code> 是软复位（会中断采集）。</li><li><b>命令返回空串不代表失败</b>：<code>x…X</code>、<code>z…Z</code> 成功时就是空响应，要回读 <code>/all</code> 确认。</li><li><b>ch17–32 能不能单独设置取决于硬件</b>：C5V2（四片独立片选）可以逐通道配置； 旧版 2V0（U4/U5/U6 共用 CS2）仍受 ch9–16 联动限制。</li></ul>
+<p>更多见 <a href="#troubleshooting">排障</a>。</p>
+<h2 id="overview:反馈">反馈</h2>
+<p>接口问题请附上：<code>GET /all</code> 的输出、<code>GET /log</code> 的日志、以及设备固件的 <code>build_time</code>。</p>
+</section>
+<section class="page" id="page-quickstart">
+<h1 id="quickstart:quickstart">Quickstart</h1>
+<p>目标：5 分钟内从设备拿到第一组 32 通道数据。</p>
+<h2 id="quickstart:1-找到设备">1. 找到设备</h2>
+<p>设备和电脑接到同一个路由器上（2.4 GHz / 5 GHz 均可，设备默认双频自动选择）。 上电后设备会自动连 WiFi，LED2 常亮表示已联网。</p>
+<p>不知道设备 IP 的话，用 SSDP 搜一下：</p>
+<pre class="lang-python"><code>import socket, time
+
+ST = "urn:schemas-upnp-org:device:Basic:1"
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.settimeout(1.0)
+msg = (f"M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\n"
+       f'MAN: "ssdp:discover"\r\nMX: 2\r\nST: {ST}\r\n\r\n').encode()
+
+for _ in range(3):
+    s.sendto(msg, ("239.255.255.250", 1900))
+    time.sleep(0.1)
+
+while True:
+    try:
+        data, addr = s.recvfrom(4096)
+    except socket.timeout:
+        break
+    for line in data.decode("utf-8", "replace").splitlines():
+        if line.lower().startswith("location:"):
+            print(line.split("//")[-1].split("/")[0])</code></pre>
+<p>也可以直接看路由器 DHCP 列表，或者在控制面板里用 GUI 的 <code>START SEARCH</code>。</p>
+<h2 id="quickstart:2-确认本机-ip">2. 确认本机 IP</h2>
+<p>设备要连回电脑，所以填的必须是<b>电脑和设备在同一网段</b>的那个地址：</p>
+<pre class="lang-bash"><code>ipconfig        # Windows
+ip addr         # Linux
+ifconfig        # macOS</code></pre>
+<p>比如设备是 <code>192.168.1.100</code>，电脑是 <code>192.168.1.50</code>，就填 <code>192.168.1.50</code>。</p>
+<div class="alert tip"><div class="alert-title">提示</div><p>电脑有多块网卡（WiFi + 有线 + VPN）时，填错了设备就连不回来。 不确定的话，用 <code>ping 192.168.1.100</code> 确认走的是哪块网卡。</p></div>
+<h2 id="quickstart:3-跑起来">3. 跑起来</h2>
+<pre class="lang-bash"><code>python examples/ns32_client.py \
+    --device 192.168.1.100 \
+    --local  192.168.1.50 \
+    --port   7000 \
+    --samples 20</code></pre>
+<p>输出大概长这样：</p>
+<pre><code>device: AB-32  v1.0.0  build 2026-11-16 16:34
+32 channels @ 1000 SPS, gain x12
+[   1] ch1-4: -12500 -12498 -12501 -12499   (µV)
+[   2] ch1-4: -12502 -12500 -12499 -12501   (µV)
+...
+received 20 samples, lost 0</code></pre>
+<div class="alert note"><div class="alert-title">说明</div><p>电极没接的时候，通道会贴在满量程附近（±375000 µV）。这是正常的 —— 输入端悬空。</p></div>
+<h2 id="quickstart:4-停止">4. 停止</h2>
+<p>脚本会在收满指定样本数后自动 <code>GET /stream/stop</code> + <code>DELETE /tcp</code>。</p>
+<p>如果中途按了 Ctrl+C，设备端最多 5 秒后会发现链路断了并自动停止推流，不需要手动处理。</p>
+<h2 id="quickstart:背后发生了什么">背后发生了什么</h2>
+<pre><code>你的程序                          AB-32
+   │                                │
+   │ 1. 本地监听 7000               │
+   │ 2. POST /tcp {ip, port}  ────► │
+   │                                │ 设备连回 7000
+   │ ◄──────────────────────────── │
+   │ 3. GET /stream/start     ────► │
+   │ ◄══════ 33 字节 × 4000/秒 ════ │
+   │ 4. GET /stream/stop      ────► │
+   │ 5. DELETE /tcp           ────► │</code></pre>
+<p>数据帧的解析方式见 <a href="#data-stream">数据通道</a>。</p>
+<h2 id="quickstart:接下来">接下来</h2>
+<ul><li>改增益、查版本 → <a href="#commands">命令</a></li><li>用其它语言实现 → <a href="#data-stream">数据通道</a> + <a href="#http-api">HTTP 接口</a></li><li>出问题了 → <a href="#troubleshooting">排障</a></li></ul>
+</section>
+<section class="page" id="page-discovery">
+<h1 id="discovery:设备发现">设备发现</h1>
+<p>设备支持 SSDP，能被 <code>SSDPClient.discover(...)</code> 这类库自动搜到。已知 IP 的话可以跳过这一页。</p>
+<h2 id="discovery:搜索">搜索</h2>
+<p>向组播地址发 M-SEARCH：</p>
+<pre class="lang-python"><code>import socket
+
+ST = "urn:schemas-upnp-org:device:Basic:1"
+msg = (f"M-SEARCH * HTTP/1.1\r\n"
+       f"HOST: 239.255.255.250:1900\r\n"
+       f'MAN: "ssdp:discover"\r\n'
+       f"MX: 2\r\n"
+       f"ST: {ST}\r\n\r\n").encode()
+
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.settimeout(2)
+s.sendto(msg, ("239.255.255.250", 1900))
+data, addr = s.recvfrom(4096)
+print(data.decode())</code></pre>
+<p>响应里的 <code>LOCATION</code> 就是设备地址：</p>
+<pre><code>HTTP/1.1 200 OK
+LOCATION: http://192.168.1.100/description.xml
+ST: urn:schemas-upnp-org:device:Basic:1
+USN: uuid:xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx::urn:schemas-upnp-org:device:Basic:1
+SERVER: UPNP/1.1 AB-32/1.0</code></pre>
+<p>设备启动时会连发 3 次通告（NOTIFY），之后每 10 秒一次，所以即使不主动搜，监听 1900 端口也能收到。</p>
+<h2 id="discovery:设备描述">设备描述</h2>
+<p><code>GET http://&lt;设备IP&gt;/description.xml</code>：</p>
+<pre class="lang-xml"><code>&lt;?xml version="1.0"?&gt;
+&lt;root xmlns="urn:schemas-upnp-org:device-1-0"&gt;
+  &lt;specVersion&gt;&lt;major&gt;1&lt;/major&gt;&lt;minor&gt;0&lt;/minor&gt;&lt;/specVersion&gt;
+  &lt;device&gt;
+    &lt;deviceType&gt;urn:schemas-upnp-org:device:Basic:1&lt;/deviceType&gt;
+    &lt;friendlyName&gt;AB-32 EEG&lt;/friendlyName&gt;
+    &lt;presentationURL&gt;/&lt;/presentationURL&gt;
+    &lt;serialNumber&gt;AB_EEG_B060ED8F&lt;/serialNumber&gt;
+    &lt;modelName&gt;AB-32&lt;/modelName&gt;
+    &lt;modelNumber&gt;AB-32&lt;/modelNumber&gt;
+    &lt;manufacturer&gt;YanShiTech&lt;/manufacturer&gt;
+    &lt;UDN&gt;uuid:xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&lt;/UDN&gt;
+  &lt;/device&gt;
+&lt;/root&gt;</code></pre>
+<p>几个字段：</p>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>friendlyName</code></td><td>显示名，可能随型号/固件变化</td></tr><tr><td><code>serialNumber</code></td><td>由 MAC 派生，唯一</td></tr><tr><td><code>UDN</code></td><td>由 MAC 派生的 UUID，跨重启不变</td></tr></tbody></table></div>
+<h2 id="discovery:匹配建议">匹配建议</h2>
+<div class="alert warning"><div class="alert-title">注意</div><p>用 <b>ST 值</b>过滤设备，不要按 <code>friendlyName</code> 做字符串匹配。<code>friendlyName</code> 只是给人看的，改名或换型号时你的代码就挂了。</p></div>
+<h2 id="discovery:没有搜到">没有搜到？</h2>
+<ul><li>设备和电脑不在同一网段</li><li>路由器开了客户端隔离（AP isolation）</li><li>设备没联网 —— 看它的 LED：常亮=已联网，慢闪=配网模式</li></ul>
+<p>可以直接用 <code>STATIC IP</code> / 手工填 IP 绕过发现步骤。</p>
+</section>
+<section class="page" id="page-data-stream">
+<h1 id="data-stream:数据通道">数据通道</h1>
+<p>数据不走 HTTP，而是设备主动连回你监听的 TCP 端口，然后往里写二进制帧。</p>
+<h2 id="data-stream:建立连接">建立连接</h2>
+<pre class="lang-python"><code>import socket
+
+srv = socket.socket()
+srv.bind(("0.0.0.0", 7000))
+srv.listen(1)
+
+# 告诉设备连回来（见 HTTP 接口）
+http("POST", "/tcp", {"ip": LOCAL_IP, "port": 7000, "latency": 10})
+
+conn, peer = srv.accept()
+http("GET", "/stream/start")</code></pre>
+<p>顺序不能反：<b>先监听，再 <code>POST /tcp</code></b>。设备会在 <code>POST /tcp</code> 返回前尝试回连。</p>
+<p>结束后：</p>
+<pre class="lang-python"><code>http("GET", "/stream/stop")   # 停推流，TCP 保留
+http("DELETE", "/tcp")        # 断开</code></pre>
+<h2 id="data-stream:帧格式">帧格式</h2>
+<p>每帧固定 33 字节：</p>
+<div class="table-wrap"><table><thead><tr><th>偏移</th><th>长度</th><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>0</td><td>1</td><td><code>header</code></td><td>uint8</td><td>固定 <code>0xA0</code></td></tr><tr><td>1</td><td>1</td><td><code>sampleNumber</code></td><td>uint8</td><td>0–255 循环，同一组 4 帧相同</td></tr><tr><td>2</td><td>24</td><td><code>channelData</code></td><td>int24[8]</td><td>8 通道 × 3 字节，大端有符号</td></tr><tr><td>26</td><td>6</td><td><code>auxData</code></td><td>uint8[6]</td><td>内容随板模式变化</td></tr><tr><td>32</td><td>1</td><td><code>footer</code></td><td>uint8</td><td>C5V2 恒为 <code>0xC1</code>（原始辅助数据）</td></tr></tbody></table></div>
+<h2 id="data-stream:32-通道-4-帧一组">32 通道 = 4 帧一组</h2>
+<p>一个采样点发 4 帧，共用同一个 <code>sampleNumber</code>，顺序固定：</p>
+<div class="table-wrap"><table><thead><tr><th>帧序</th><th>通道</th></tr></thead><tbody><tr><td>1</td><td>ch 1–8</td></tr><tr><td>2</td><td>ch 9–16</td></tr><tr><td>3</td><td>ch 17–24</td></tr><tr><td>4</td><td>ch 25–32</td></tr></tbody></table></div>
+<p>收齐 4 帧才是一个完整样本。</p>
+<div class="alert important"><div class="alert-title">重要</div><p>必须按 <code>sampleNumber</code> 分组，<b>不要</b>按“每 4 帧切一刀”。 丢帧时按顺序切会把后面的通道整体错位。</p></div>
+<h2 id="data-stream:解析">解析</h2>
+<pre class="lang-python"><code>def parse_frame(pkt):
+    if len(pkt) != 33 or pkt[0] != 0xA0:
+        return None
+    sn = pkt[1]
+    chans = []
+    for i in range(8):
+        off = 2 + i * 3
+        v = (pkt[off] &lt;&lt; 16) | (pkt[off + 1] &lt;&lt; 8) | pkt[off + 2]
+        if v &amp; 0x800000:          # 24 位补码 → 有符号
+            v -= 0x1000000
+        chans.append(v)
+    return sn, chans, pkt[26:32], pkt[32]</code></pre>
+<p>组装：</p>
+<pre class="lang-python"><code>buf, groups = b"", {}
+
+while True:
+    chunk = conn.recv(4096)
+    if not chunk:
+        break                      # 设备断开
+    buf += chunk
+    while len(buf) &gt;= 33:
+        pkt, buf = buf[:33], buf[33:]
+        r = parse_frame(pkt)
+        if r is None:
+            continue               # 错位字节，丢掉
+        sn, chans, aux, footer = r
+        groups.setdefault(sn, []).extend(chans)
+        if len(groups[sn]) == 32:
+            yield groups.pop(sn)</code></pre>
+<h2 id="data-stream:辅助数据">辅助数据</h2>
+<p>本 C5V2 硬件没有 IMU。除标记模式外，所有板模式的 <code>aux</code> 都携带数字输入状态：</p>
+<pre class="lang-python"><code>d11 = aux[0]  # IO11，0 或 1
+# aux[1..5] 恒为 0（其余数字输入未接出）</code></pre>
+<p>标记模式下 <code>aux[0]</code> 是标记值，其余为 0。所有模式帧尾均为 <code>0xC1</code>，见 <a href="#commands:板模式-n">命令</a>。</p>
+<h2 id="data-stream:流控">流控</h2>
+<p><code>POST /tcp</code> 里的 <code>latency</code> 是<b>批量发送窗口</b>：设备攒够约这么多毫秒的数据再一次性写出来。</p>
+<div class="table-wrap"><table><thead><tr><th>值</th><th>效果</th></tr></thead><tbody><tr><td>5–20 ms</td><td>实时显示用，延迟低</td></tr><tr><td>50 ms</td><td>只记录不显示时可以放宽</td></tr><tr><td>&gt; 100</td><td>设备会改成 50</td></tr></tbody></table></div>
+<p>写不出去的时候（比如你的程序卡住没读 socket），设备会先积压，<b>连续 3 秒一个字节都写不出去</b>就判定链路断了，自动停止推流。实测从停止读取到断开大约 4–5 秒。</p>
+<div class="alert tip"><div class="alert-title">提示</div><p>这期间设备的 HTTP 接口仍然是通的，你可以用 <code>GET /tcp</code> 看 <code>connected</code> 是不是已经变成 0。</p></div>
+<h2 id="data-stream:丢包与重连">丢包与重连</h2>
+<p><code>sampleNumber</code> 是 8 位循环的。相邻样本号跳了，就说明中间有整样本丢失：</p>
+<pre class="lang-python"><code>if prev_sn is not None and sn != prev_sn:
+    lost += (sn - prev_sn - 1) &amp; 0xFF
+prev_sn = sn</code></pre>
+<p>只丢了一部分帧的样本永远凑不满 32 通道，会被跳过，也不会记进这个计数。生产代码里记得给 <code>groups</code> 设个上限，别让它一直涨。</p>
+<p>链路断了之后要重新 <code>POST /tcp</code> → <code>/stream/start</code> 才能继续。</p>
+<h2 id="data-stream:常见错误">常见错误</h2>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>原因</th></tr></thead><tbody><tr><td>全是乱码 / 通道值离谱</td><td>没按 <code>0xA0</code> 对齐，或者按到达时间而不是 sample number 分组</td></tr><tr><td>每 4 帧取一次但通道错位</td><td>丢帧时按顺序切了</td></tr><tr><td>只收到前 8 通道</td><td>只解析了第一帧</td></tr><tr><td>收一会儿就断了</td><td>接收循环里有阻塞操作，没及时读 socket</td></tr></tbody></table></div>
+</section>
+<section class="page" id="page-commands">
+<h1 id="commands:命令">命令</h1>
+<p>命令通过 <code>POST /command</code> 下发：</p>
+<pre class="lang-python"><code>http("POST", "/command", {"command": "V"})
+# -&gt; "v1.0.0$$$"</code></pre>
+<p>有文本的应答以 <code>$$$</code> 结尾；成功但不需要返回内容的命令返回空串。</p>
+<h2 id="commands:单字符命令">单字符命令</h2>
+<div class="table-wrap"><table><thead><tr><th>命令</th><th>作用</th><th>应答</th></tr></thead><tbody><tr><td><code>s</code></td><td>停止推流</td><td>无</td></tr><tr><td><code>V</code></td><td>查固件版本</td><td><code>v1.0.0$$$</code></td></tr><tr><td><code>v</code></td><td><b>软复位</b>，中断采集</td><td><code>AB-32 32 channel\r\nFirmware: v1.0.0\r\n$$$</code></td></tr><tr><td><code>K</code></td><td>逐片回读四颗 ADS1299 的寄存器（诊断）</td><td><code>Per-chip register readback done (see /log)$$$</code></td></tr><tr><td><code>?</code></td><td>占位接口</td><td><code>Register dump not supported\r\n$$$</code></td></tr><tr><td><code>d</code></td><td>恢复通道默认值</td><td><code>Default settings restored$$$</code></td></tr><tr><td><code>0</code></td><td>输入接内部测试信号</td><td><code>Test signal enabled$$$</code></td></tr><tr><td><code>-</code></td><td>恢复正常电极输入</td><td><code>Normal input mode$$$</code></td></tr></tbody></table></div>
+<div class="alert caution"><div class="alert-title">小心</div><p><code>v</code> 和 <code>V</code> 完全不同。查版本用大写 <code>V</code>；小写 <code>v</code> 会复位采集前端、中断当前采集，大约 0.5 秒。 别在推流过程中调用它。</p></div>
+<p><code>d</code> 会把所有通道恢复成：上电、增益 x12、正常输入、BIAS 默认、导联脱落关闭。 <b>不会</b>重置采样率 —— 运行期用 <code>~N</code> 设过的值会保留。</p>
+<h2 id="commands:采样率-n">采样率 <code>~N</code></h2>
+<div class="table-wrap"><table><thead><tr><th>N</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>Hz</td><td>1000</td><td>500</td><td>250</td></tr></tbody></table></div>
+<p>最高支持 1000 SPS。开始采集请使用 <code>GET /stream/start</code>。</p>
+<pre class="lang-python"><code>http("POST", "/command", {"command": "~4"})
+# Success: Sample rate set to 1000 Hz$$$</code></pre>
+<p>非法档位：<code>Error: Invalid sample rate$$$</code>。 改完建议回读 <code>GET /all</code> 的 <code>sample_rate</code> 确认。</p>
+<h2 id="commands:通道模式-m012">通道模式 <code>M&lt;0|1|2&gt;</code></h2>
+<p>按实际使用的通道数切换工作模式，未用到的通道会被<b>短路</b>并退出 BIAS 求和， 避免悬空输入拾取噪声后经共模反馈影响在用的通道。</p>
+<div class="table-wrap"><table><thead><tr><th>命令</th><th>模式</th><th>行为</th></tr></thead><tbody><tr><td><code>M0</code></td><td>8 通道</td><td>只保留 ch1–8；ch9–32 输入短路</td></tr><tr><td><code>M1</code></td><td>16 通道</td><td>只保留 ch1–16；ch17–32 输入短路</td></tr><tr><td><code>M2</code></td><td>32 通道</td><td>全部 32 路正常工作（默认）</td></tr></tbody></table></div>
+<pre class="lang-python"><code>http("POST", "/command", {"command": "M0"})
+# Mode set to 8 channels$$$</code></pre>
+<ul><li>必须在<b>停流</b>状态下发，采集中会返回 <code>Error: stop streaming first$$$</code></li><li>非法参数返回 <code>Error: mode must be 0(8ch) 1(16ch) 2(32ch)$$$</code></li><li>上位机选 8/16/32 通道时会在连接后自动下发对应命令</li></ul>
+<div class="alert note"><div class="alert-title">说明</div><p>U4/U5/U6 的 BIAS 放大器在硬件上是掉电的（<code>PD_BIAS=0</code>）， <code>BIAS_SENSP/N</code> 恒为 0；真正起作用的是把非活动通道设为短路。</p></div>
+<h2 id="commands:通道设置-xx">通道设置 <code>x…X</code></h2>
+<p>格式：<code>x&lt;ch&gt;&lt;pd&gt;&lt;gain&gt;&lt;src&gt;&lt;bias&gt;&lt;srb2&gt;&lt;srb1&gt;X</code>，共 9 字节。</p>
+<p>例：<code>x1050101X</code> = 通道 1、上电、增益 x12、正常输入、接 BIAS、SRB2 关、SRB1 开。</p>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>字段</th><th>取值</th></tr></thead><tbody><tr><td>1</td><td>通道字符</td><td>见下表</td></tr><tr><td>2</td><td><code>pd</code></td><td><code>0</code> 工作，<code>1</code> 掉电</td></tr><tr><td>3</td><td><code>gain</code></td><td>0–6 → x1 / x2 / x4 / x6 / x8 / x12 / x24</td></tr><tr><td>4</td><td><code>src</code></td><td>0 正常、1 短路、2 BIAS_MEAS、3 MVDD、4 温度、5 测试信号、6 BIAS_DRP、7 BIAS_DRN</td></tr><tr><td>5</td><td><code>bias</code></td><td><code>0</code> / <code>1</code></td></tr><tr><td>6</td><td><code>srb2</code></td><td><code>0</code> / <code>1</code>（本硬件恒为 0）</td></tr><tr><td>7</td><td><code>srb1</code></td><td><code>0</code> / <code>1</code>（本硬件恒为 1）</td></tr><tr><td>8</td><td>终止</td><td><code>X</code></td></tr></tbody></table></div>
+<p>通道字符：</p>
+<pre class="lang-text"><code>ch 1–8    '1' '2' '3' '4' '5' '6' '7' '8'
+ch 9–16   'Q' 'W' 'E' 'R' 'T' 'Y' 'U' 'I'
+ch 17–24  'A' 'S' 'D' 'F' 'G' 'H' 'J' 'K'
+ch 25–32  'Z' 'X' 'C' 'V' 'B' 'N' 'M' 'L'</code></pre>
+<p>成功返回空串；通道字符不对返回 <code>Error: Invalid channel number$$$</code>。</p>
+<div class="alert note"><div class="alert-title">说明</div><p>C5V2 的四颗 ADS1299 各有独立片选，<b>ch1–32 可以逐通道独立设置</b>，设备也会逐片回读校验。 下发之后以 <code>GET /all</code> 的 <code>gains</code> 回读值为准。 旧版 2V0 硬件（U4/U5/U6 共用 CS2）才存在 ch9–32 联动，那批设备请按其对应版本的手册操作。</p></div>
+<div class="alert note"><div class="alert-title">说明</div><p><code>x</code> 的终止符 <code>X</code> 同时也是第 26 通道的字符，<code>z</code> 的终止符 <code>Z</code> 是第 25 通道。 设备按<b>总长度</b>判断命令结束（<code>x</code> 9 字节、<code>z</code> 5 字节），你的实现也请按长度发， 不要靠扫字符。</p></div>
+<h2 id="commands:阻抗测量-zz">阻抗测量 <code>z…Z</code></h2>
+<p>格式：<code>z&lt;ch&gt;&lt;p&gt;&lt;n&gt;Z</code>，共 5 字节。<code>p</code>/<code>n</code> 是正/负输入的激励开关，只接受 <code>0</code>/<code>1</code>。</p>
+<pre class="lang-text"><code>z110Z   通道 1，正输入开、负输入关
+z100Z   通道 1，关闭</code></pre>
+<p>成功返回空串。</p>
+<div class="alert important"><div class="alert-title">重要</div><p><code>z</code> <b>只改 LOFF_SENSP/LOFF_SENSN 的逐通道掩码，不改 LOFF 寄存器</b>。 激励的频率/电流/AC-DC 由 <code>GET /excitation?on=1</code> 统一切到 <code>LOFF=0x03</code>（6nA + AC @ fDR/4）或 <code>0x00</code>（关闭）。 激励没打开时，<code>z</code> 置位不会产生任何电流；要按 OpenBCI 经典方式做停流阻抗 检查，必须先 <code>GET /excitation?on=1</code>。</p>
+<p>写入期间固件会暂停采样约 2 个 DRDY 周期（<code>samplingPaused</code> 保护）。采集 过程中仍不建议下发 <code>z</code>：<code>flushRegisters()</code> 的 SDATAC/重写/RDATAC 会短暂 打断连续读。实时阻抗监测（Impedance Live）使用全通道激励，不需要发 <code>z</code>。</p></div>
+<h2 id="commands:板模式-n">板模式 <code>/N</code></h2>
+<p>切换 <code>aux</code> 里的内容。</p>
+<div class="table-wrap"><table><thead><tr><th>N</th><th>模式</th><th>aux</th><th>footer</th></tr></thead><tbody><tr><td>0</td><td>默认</td><td>数字输入状态</td><td><code>0xC1</code></td></tr><tr><td>1</td><td>调试</td><td>数字输入状态</td><td><code>0xC1</code></td></tr><tr><td>2</td><td>模拟（兼容名称）</td><td>数字输入状态</td><td><code>0xC1</code></td></tr><tr><td>3</td><td>数字</td><td>三路数字输入状态</td><td><code>0xC1</code></td></tr><tr><td>4</td><td>标记</td><td><code>aux[0]</code> = 标记值</td><td><code>0xC1</code></td></tr></tbody></table></div>
+<p>设置成功返回 <code>Board mode set to &lt;名称&gt;$$$</code>；<code>//</code> 查询当前模式，返回 <code>Board mode: &lt;名称&gt;$$$</code>。 非法值：<code>Error: Invalid board mode$$$</code>。</p>
+<p>C5V2 没有 IMU，所有模式的帧尾均为 <code>0xC1</code>。除标记模式外，<code>aux[0]</code> 是 D11（IO11）数字输入，<code>aux[1..5]</code> 恒为 0；标记模式下 <code>aux[0]</code> 为标记值，其余为 0。</p>
+<h2 id="commands:通道使能仅-ch116">通道使能（仅 ch1–16）</h2>
+<div class="table-wrap"><table><thead><tr><th>通道</th><th>使能</th><th>禁用</th></tr></thead><tbody><tr><td>ch 1–8</td><td><code>! @ # $ % ^ &amp; *</code></td><td><code>1 2 3 4 5 6 7 8</code></td></tr><tr><td>ch 9–16</td><td><code>q w e r t y u i</code></td><td><code>Q W E R T Y U I</code></td></tr></tbody></table></div>
+<p>ch17–32 同样可以用 <code>x</code> 命令的 <code>pd</code> 位单独使能/掉电（C5V2 逐片独立片选）。</p>
+<h2 id="commands:诊断逐片回读寄存器-k">诊断：逐片回读寄存器 <code>K</code></h2>
+<p>C5V2 四颗 ADS1299 各有独立片选，<code>K</code> 会逐片回读 ID / CONFIG1–3 以及全部 24 个寄存器， 并把结果写进设备日志（<code>GET /log</code>）。</p>
+<pre class="lang-python"><code>http("GET", "/stream/stop")
+http("POST", "/command", {"command": "K"})
+# Per-chip register readback done (see /log)$$$</code></pre>
+<p>日志里会给出：</p>
+<ul><li>四片响应在菊花链上的原始槽位（第 0 / 27 / 54 / 81 字节，每片移位寄存器 216 位）</li><li>逐片汇总 <code>U3..U6: ID/C1/C2/C3</code></li><li>与内存镜像的逐项比对（<code>Readback (actual chip values)</code>，全部一致时显示 <code>==</code>）</li></ul>
+<div class="alert note"><div class="alert-title">说明</div><p>必须在<b>停流</b>状态执行；采集中会返回 <code>Error: stop streaming first$$$</code>。 该命令只读寄存器，不改变任何配置。</p></div>
+<h2 id="commands:语法摘要">语法摘要</h2>
+<details>
+<summary>ABNF</summary>
+<pre class="lang-abnf"><code>command         = 1*single-cmd
+single-cmd      = stop / version / soft-reset / placeholder / diag
+                / defaults / test-signal / normal-input / sample-rate
+                / channel-setting / impedance / board-mode / channel-mode
+                / ch1-16-enable / ch1-16-disable
+
+diag            = "K"
+
+channel-mode    = "M" ("0" / "1" / "2")
+
+stop            = "s"
+version         = "V"
+soft-reset      = "v"
+placeholder     = "?"
+defaults        = "d"
+test-signal     = "0"
+normal-input    = "-"
+
+sample-rate     = "~" rate-code
+rate-code       = "4" / "5" / "6"
+
+channel-setting = "x" channel-char pd gain src bias srb2 srb1 "X"
+impedance       = "z" channel-char p n "Z"
+board-mode      = "/" mode-code
+
+pd              = "0" / "1"
+gain            = "0" / "1" / "2" / "3" / "4" / "5" / "6"
+src             = "0" / "1" / "2" / "3" / "4" / "5" / "6" / "7"
+bias            = "0" / "1"
+srb2            = "0" / "1"
+srb1            = "0" / "1"
+p               = "0" / "1"
+n               = "0" / "1"
+mode-code       = "0" / "1" / "2" / "3" / "4" / "/"
+
+ch1-16-enable   = enable-ch1-8 / enable-ch9-16
+enable-ch1-8    = "!" / "@" / "#" / "$" / "%" / "^" / "&amp;" / "*"
+enable-ch9-16   = "q" / "w" / "e" / "r" / "t" / "y" / "u" / "i"
+ch1-16-disable  = disable-ch1-8 / disable-ch9-16
+disable-ch1-8   = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8"
+disable-ch9-16  = "Q" / "W" / "E" / "R" / "T" / "Y" / "U" / "I"</code></pre>
+</details>
+</section>
+<section class="page" id="page-http-api">
+<h1 id="http-api:http-接口">HTTP 接口</h1>
+<p>设备在 <b>80</b> 端口提供 HTTP 服务。控制类操作都走这里，数据不走 HTTP。</p>
+<p>Base URL：<code>http://&lt;设备IP&gt;</code></p>
+<p>请求体是 JSON 的接口，记得带 <code>Content-Type: application/json</code>。</p>
+<pre class="lang-python"><code>import json, urllib.request
+
+# 局域网设备要绕过系统代理
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+def http(method, path, body=None):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(
+        f"http://{DEVICE_IP}{path}", data=data, method=method,
+        headers={"Content-Type": "application/json"} if data else {})
+    with opener.open(req, timeout=5) as r:
+        return r.read().decode("utf-8", "replace")</code></pre>
+<h2 id="http-api:端点一览">端点一览</h2>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>路径</th><th>用途</th></tr></thead><tbody><tr><td>GET</td><td><code>/all</code></td><td>设备全貌（版本、通道数、采样率、增益）</td></tr><tr><td>GET</td><td><code>/battery</code></td><td>电池电压、电量、充电/充满状态、温度</td></tr><tr><td>GET</td><td><code>/board</code></td><td>板型与增益（<code>/all</code> 的子集）</td></tr><tr><td>POST</td><td><code>/command</code></td><td>下发命令</td></tr><tr><td>GET</td><td><code>/stream/start</code></td><td>开始推流</td></tr><tr><td>GET</td><td><code>/stream/stop</code></td><td>停止推流</td></tr><tr><td>GET</td><td><code>/log</code></td><td>增量读日志</td></tr><tr><td>GET</td><td><code>/update?token=</code></td><td>固件升级页面</td></tr><tr><td>POST</td><td><code>/update?token=</code></td><td>上传固件（<code>multipart/form-data</code>，字段 <code>firmware</code>）</td></tr><tr><td>GET</td><td><code>/excitation</code></td><td>开关阻抗激励（AC @ fDR/4 + 硬件比较器 + 动态 BIAS）</td></tr><tr><td>GET</td><td><code>/impedance</code></td><td>查询固件片上实时解调的 32 路阻抗与动态 BIAS 状态</td></tr><tr><td>GET/POST/DELETE</td><td><code>/tcp</code></td><td>数据通道配置与状态</td></tr><tr><td>GET</td><td><code>/</code></td><td>存活探测</td></tr><tr><td>GET</td><td><code>/description.xml</code></td><td>SSDP 描述</td></tr></tbody></table></div>
+<p>机器可读版本见 <a href="api/openapi.yaml">openapi.yaml</a>，可以直接丢给 Swagger UI / Redoc / 代码生成器。</p>
+<hr>
+<h2 id="http-api:get-all">GET /all</h2>
+<p>连接后第一个该调的接口，一次拿全设备状态。</p>
+<pre class="lang-bash"><code>curl http://192.168.1.100/all</code></pre>
+<pre class="lang-json"><code>{
+  "board_connected": true,
+  "board_type": "daisy32",
+  "build": "v1.0.0 (Nov 16 2026 16:34:33)",
+  "build_time": "Nov 16 2026 16:34:33",
+  "hardware": "32CH",
+  "heap": 200000,
+  "ip": "192.168.1.100",
+  "latency": 10,
+  "mac": "AA:BB:CC:DD:EE:FF",
+  "name": "AB-32",
+  "ota_token": "15BC3C54",
+  "num_channels": 32,
+  "sample_rate": 1000,
+  "excitation": "off",
+  "loff_statp": "00000000",
+  "loff_statn": "00000000",
+  "srb_rail": false,
+  "u3_bias_sensp": "FF",
+  "bias_sensp": "FFFFFFFF",
+  "version": "v1.0.0",
+  "gains": [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
+            12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>version</code></td><td>语义版本号</td></tr><tr><td><code>build_time</code></td><td>固件编译时间。随每次编译自动刷新，用于区分同一版本号下的不同构建</td></tr><tr><td><code>build</code></td><td>版本号 + 构建时间，方便直接显示</td></tr><tr><td><code>ota_token</code></td><td>本次启动的 OTA 授权 token（8 位十六进制），<code>POST /update?token=</code> 直接用；设备重启后变化</td></tr><tr><td><code>num_channels</code></td><td>通道数，解析数据以它为准</td></tr><tr><td><code>sample_rate</code></td><td><b>当前实际生效</b>的采样率</td></tr><tr><td><code>gains</code></td><td>各通道<b>当前实际</b>增益，实时回读</td></tr><tr><td><code>excitation</code></td><td>lead-off 激励状态：<code>on</code> = 正在向活动通道注入 AC @ fDR/4 / 6nA；<code>off</code> = 已关闭。旧固件没有此字段</td></tr><tr><td><code>loff_statp</code></td><td>32 通道正输入硬件比较器 500 ms 窗口锁存位图（8 位十六进制，bit0 = CH1，bit31 = CH32）</td></tr><tr><td><code>loff_statn</code></td><td>32 通道负输入硬件比较器 500 ms 窗口锁存位图（U3 bit0–1 监控共享参考 SRB1）</td></tr><tr><td><code>srb_rail</code></td><td>共享参考电极（SRB1）是否顶轨（<code>true</code> = 参考脱落/顶轨）</td></tr><tr><td><code>u3_bias_sensp</code></td><td>主片 U3（CH1–CH8）当前 <code>BIAS_SENSP</code> 掩码（2 位十六进制，兼容字段）</td></tr><tr><td><code>bias_sensp</code></td><td>四片 ADS1299（U3–U6 共享 <code>BIASINV</code>）全 32 路当前实际生效的 <code>BIAS_SENSP</code> 掩码（8 位十六进制，bit0=CH1..bit31=CH32；激励期间动态维护，关闭激励后恢复）</td></tr><tr><td><code>latency</code></td><td>当前的批量发送窗口（ms）</td></tr><tr><td><code>heap</code></td><td>剩余堆内存</td></tr></tbody></table></div>
+<div class="alert note"><div class="alert-title">说明</div><p><code>sample_rate</code> 和 <code>gains</code> 是设备真实状态，不是请求值。做 µV 换算一定用这里的值。 <code>excitation</code> 同理 —— 它直接来自 LOFF 寄存器镜像，<code>d</code>、软复位、重启都会自动变 <code>off</code>。</p></div>
+<hr>
+<h2 id="http-api:get-board">GET /board</h2>
+<p><code>/all</code> 的子集，只要板型/增益的话用这个：</p>
+<pre class="lang-json"><code>{"board_connected": true, "board_type": "daisy32", "num_channels": 32,
+ "sample_rate": 1000, "version": "v1.0.0", "gains": [12, "…"]}</code></pre>
+<hr>
+<h2 id="http-api:get-battery">GET /battery</h2>
+<p>只取电池状态，适合上位机 2–5 秒轮询：</p>
+<pre class="lang-bash"><code>curl --noproxy '*' http://192.168.1.100/battery</code></pre>
+<pre class="lang-json"><code>{
+  "battery_mv": 4187,
+  "battery_pct": 100,
+  "battery_charging": false,
+  "battery_full": true,
+  "battery_temp_c": 20
+}</code></pre>
+<ul><li><code>battery_pct</code> 为电量百分比（0–100）</li><li><code>battery_charging</code>：USB 接入且 STAT 为低</li><li><code>battery_full</code>：USB 接入且 STAT 为高（充电完成）</li></ul>
+<hr>
+<h2 id="http-api:ota-固件升级">OTA 固件升级</h2>
+<p>设备支持通过 HTTP 上传固件包，升级完成后自动重启。</p>
+<p>升级步骤：</p>
+<ol><li>从 <code>GET /all</code> 的 <code>ota_token</code> 字段获取本次启动的授权码（设备重启后变化）；</li><li>打开 <code>http://&lt;设备IP&gt;/update?token=XXXXXXXX</code>，选择随版本发布的固件文件上传；</li><li>上传完成后设备自动重启，重新连接即可。</li></ol>
+<pre class="lang-bash"><code>curl --noproxy '*' --http1.0 -H 'Expect:' -F "firmware=@firmware.bin" "http://192.168.1.100/update?token=XXXXXXXX"</code></pre>
+<p>注意事项：</p>
+<ul><li>请使用随固件版本一同发布的文件，不要自行修改或转换镜像格式。</li><li>设备需要 USB 供电，或电量高于 30%。</li><li>升级期间数据流暂停，面板屏幕显示升级进度；升级失败时设备保持原有固件并继续正常工作。</li><li>命令行上传请使用上面的兼容参数，关闭 <code>Expect: 100-continue</code>，避免客户端等待与设备同步解析产生上传停顿。浏览器升级页面可直接使用。</li></ul>
+<h3 id="http-api:配网模式下升级">配网模式下升级</h3>
+<p>设备处于配网热点（AP）状态时同样可以升级，不依赖设备是否连上 WiFi 或上位机：</p>
+<ol><li>连接设备热点 <code>WIFI_xxxxxxxx</code>，打开 <code>http://192.168.4.1/</code>；</li><li>页面底部「Firmware Update」卡片会显示当前固件版本；</li><li>选择 <code>.bin</code> 文件后点 <b>Upload &amp; Update</b>，页面显示上传百分比；</li><li>上传完成后设备自动重启，配网页面可继续使用。</li></ol>
+<p>配网页面通过 <code>GET /config</code> 的 <code>version</code>、<code>build_time</code>、<code>ota_token</code> 字段获取版本信息与本次启动的授权码，无需手动查找 token。升级成功重启后，已保存的 WiFi 配置不受影响。</p>
+<hr>
+<h2 id="http-api:post-command">POST /command</h2>
+<p>下发命令字符串，返回设备应答原文。</p>
+<pre class="lang-bash"><code>curl -X POST http://192.168.1.100/command \
+     -H "Content-Type: application/json" \
+     -d '{"command":"V"}'
+# v1.0.0$$$</code></pre>
+<p>命令语法见 <a href="#commands">命令</a>。</p>
+<div class="alert warning"><div class="alert-title">注意</div><p><b>返回空串不代表失败。</b> 通道设置 <code>x…X</code>、阻抗 <code>z…Z</code>、以及未知命令都返回空串。 想确认结果，回读 <code>GET /all</code>。</p></div>
+<div class="alert important"><div class="alert-title">重要</div><p><b>修改通道寄存器必须在停流状态下进行。</b> 采集中（<code>/stream/start</code> 之后）再发 <code>x…X</code> 会返回 <code>Error: stop streaming first$$$</code>。先 <code>GET /stream/stop</code>，改完配置再开流。</p></div>
+<div class="alert note"><div class="alert-title">说明</div><p>一个请求必须是一条<b>完整</b>命令。若命令不完整（例如只发了 <code>x1055001</code>，少了结尾的 <code>X</code>）， 设备会丢弃它并返回 <code>Error: incomplete command$$$</code>，不会污染后续命令。</p></div>
+<p>一次可以发多条命令，应答按顺序拼在一起。</p>
+<hr>
+<h2 id="http-api:get-streamstart-streamstop">GET /stream/start · /stream/stop</h2>
+<div class="table-wrap"><table><thead><tr><th>端点</th><th>成功</th><th>失败</th></tr></thead><tbody><tr><td><code>/stream/start</code></td><td><code>200 Stream started</code></td><td><code>500 Error: TCP not connected</code></td></tr><tr><td><code>/stream/stop</code></td><td><code>200 Stream stopped</code></td><td>—</td></tr></tbody></table></div>
+<p><code>/stream/stop</code> 不会断开 TCP。想复用连接就直接再 <code>/stream/start</code>。</p>
+<hr>
+<h2 id="http-api:get-log">GET /log</h2>
+<p>增量读设备日志，排查用。</p>
+<pre class="lang-bash"><code>curl "http://192.168.1.100/log?since=12345"</code></pre>
+<div class="table-wrap"><table><thead><tr><th>响应头</th><th>含义</th></tr></thead><tbody><tr><td><code>X-Log-Seq</code></td><td>本次读到的游标，下次作为 <code>since</code> 传回</td></tr><tr><td><code>X-Log-Oldest</code></td><td>缓冲区里最旧的序号</td></tr><tr><td><code>X-Log-More</code></td><td><code>1</code> 表示还有积压，马上再读</td></tr></tbody></table></div>
+<p>单次最多约 2 KB。不带 <code>since</code> 返回尾部一段，适合浏览器直接打开看。</p>
+<hr>
+<h2 id="http-api:get-excitation">GET /excitation</h2>
+<p>开关电极阻抗测量的激励电流（<code>6 nA AC @ fDR/4</code>，同步开启硬件窗口比较器 <code>85%/15%</code> 与片上实时阻抗解调）。<b>支持免 <code>Start Stream</code> 独立测阻抗</b>：即使尚未建立 <code>/tcp</code> 连接或未调用 <code>/stream/start</code>，开启激励后固件会自动启动 ADS1299 本地采数并每秒更新 <code>/impedance</code>；关闭激励且未在推流时自动停止 ADS1299 回到低功耗待机态。</p>
+<pre class="lang-bash"><code>curl "http://192.168.1.100/excitation?on=1"   # {"excitation":"on"}
+curl "http://192.168.1.100/excitation?on=0"   # {"excitation":"off"}</code></pre>
+<ul><li>缺少 <code>on</code> 或参数不是 <code>0/1/true/false/on/off</code>：返回 <code>400</code>；</li><li>当前处于模拟信号模式：返回 <code>409</code>；</li><li>四片 ADS1299 寄存器回读校验失败（重试后仍失败）：返回 <code>500</code>。</li></ul>
+<p>开启时固件会暂存四片 <code>U3–U6</code> 的 <code>BIAS_SENSP</code> 并从 <code>0x00000000</code> 安全起步，随后由片上全 32 路动态 BIAS 算法自动将正常接好的通道（跨 <code>U3–U6</code> 共享 <code>BIASINV</code>）重新纳入主动 DRL；关闭激励、TCP 断开或 WiFi 断线时会自动关闭激励并恢复原 <code>BIAS_SENSP</code>。</p>
+<div class="alert warning"><div class="alert-title">注意</div><p>激励会叠加在脑电信号上。测完记得关掉。 当前状态可以从 <code>GET /all</code> 的 <code>excitation</code> 字段回读；本端点不带 <code>on</code> 仍返回 400。</p></div>
+<hr>
+<h2 id="http-api:get-impedance">GET /impedance</h2>
+<p>查询固件片上实时解调的 32 路电极阻抗与全 32 路动态 <code>BIAS_SENSP</code> 状态。<b>无需先开启 TCP 数据流</b>：只要执行 <code>GET /excitation?on=1</code>，固件即在片上自动采数并每 <b>1.0 秒</b>刷新一次 <code>window_seq</code>（建议上位机以 500 ms 间隔轮询）。</p>
+<pre class="lang-bash"><code>curl http://192.168.1.100/impedance</code></pre>
+<pre class="lang-json"><code>{
+  "excitation": "on",
+  "streaming": false,
+  "adc_running": true,
+  "sample_rate": 1000,
+  "window_seq": 14,
+  "dynamic_bias": true,
+  "bias_sensp": "00100101",
+  "bias_saved": "FFFFFFFF",
+  "u3_bias_sensp": "01",
+  "u3_bias_saved": "FF",
+  "srb_rail": false,
+  "statp": "00000000",
+  "statn": "00000000",
+  "kohm": [1.3, null, null, null, null, null, null, null, 20.2, null, null, null, null, null, null, null,
+           null, null, null, null, 42.6, null, null, null, null, null, null, null, null, null, null, null],
+  "state": ["OK", "SAT", "SAT", "SAT", "SAT", "SAT", "SAT", "OPEN", "WARN", "SAT", "SAT", "SAT", "SAT", "SAT", "SAT", "SAT",
+            "SAT", "SAT", "SAT", "SAT", "BAD", "SAT", "SAT", "OPEN", "SAT", "SAT", "SAT", "SAT", "SAT", "SAT", "SAT", "SAT"]
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>excitation</code> / <code>streaming</code></td><td>当前激励状态与 TCP 推流状态</td></tr><tr><td><code>adc_running</code></td><td>ADS1299 是否处于连续转换采数状态（独立测阻抗时 <code>streaming=false</code> 但 <code>adc_running=true</code>）</td></tr><tr><td><code>sample_rate</code></td><td>当前采样率（Hz），激励频率恒为 <code>sample_rate / 4</code></td></tr><tr><td><code>window_seq</code></td><td>1 秒解调窗口递增序号；客户端可据此判断是否有新结果</td></tr><tr><td><code>dynamic_bias</code></td><td>全 32 路动态 <code>BIAS_SENSP</code> 是否启用（默认 <code>true</code>）</td></tr><tr><td><code>bias_sensp</code> / <code>bias_saved</code></td><td>四片 <code>U3–U6</code> 全 32 路当前生效值与开激励前保存的原始值（8 位十六进制，bit0=CH1..bit31=CH32）</td></tr><tr><td><code>u3_bias_sensp</code> / <code>u3_bias_saved</code></td><td>主片 U3（CH1–CH8）对应字节（2 位十六进制，兼容字段）</td></tr><tr><td><code>srb_rail</code> / <code>statp</code> / <code>statn</code></td><td>硬件窗口比较器 500 ms 锁存位图（8 位十六进制）与共享参考 <code>SRB1</code> 顶轨标志</td></tr><tr><td><code>kohm</code></td><td>长度 32 的数组，单位 kΩ（保留 1 位小数）；已扣除 sinc³ 衰减、前端 <code>1 nF</code> 并联容抗及 <code>2.2 kΩ</code> 串阻。非数值状态（<code>SAT/RAIL/REF!/OPEN/OFF/NONE</code>）为 <code>null</code></td></tr><tr><td><code>state</code></td><td>长度 32 的状态数组：<code>OK</code>（<code>≤10 kΩ</code>）、<code>WARN</code>（<code>10–30 kΩ</code>）、<code>BAD</code>（<code>30–500 kΩ</code>）、<code>OPEN</code>（<code>&gt;500 kΩ</code> 或 <code>≥0.62·Xc</code>）、<code>SAT</code>（饱和）、<code>RAIL</code>/<code>REF!</code>（硬件顶轨）、<code>OFF</code>/<code>SHORT</code>/<code>TEST</code>/<code>MUX</code>（通道已屏蔽）、<code>NONE</code>（等待首窗）</td></tr></tbody></table></div>
+<div class="alert note"><div class="alert-title">说明</div><p>上位机可根据需要自行按 <code>kohm</code> 数组套用不同阈值档位（如 Wet <code>10/30 kΩ</code>、Dry <code>50/100 kΩ</code>），故障/开路/屏蔽状态直接沿用 <code>state</code>。 完整可运行的 Python 阻抗测试示例代码见 <a href="api/examples/impedance_test.py">impedance_test.py</a>。</p></div>
+<hr>
+<h2 id="http-api:get-post-delete-tcp">GET / POST / DELETE /tcp</h2>
+<p>数据通道的配置与状态。</p>
+<p><b>POST</b> 让设备连回你：</p>
+<pre class="lang-bash"><code>curl -X POST http://192.168.1.100/tcp \
+     -H "Content-Type: application/json" \
+     -d '{"ip":"192.168.1.50","port":7000,"latency":10}'</code></pre>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>ip</code></td><td>你电脑的地址，设备要能连到</td></tr><tr><td><code>port</code></td><td>你监听的端口</td></tr><tr><td><code>latency</code></td><td>可选，默认 10 ms；必须为正整数，1–100 ms；大于 100 会被改成 50</td></tr></tbody></table></div>
+<p>响应就是当前状态：</p>
+<pre class="lang-json"><code>{"connected":1,"delimiter":false,"ip_address":"192.168.1.50",
+ "output":"raw","port":7000,"latency":10}</code></pre>
+<p><b>GET</b> 查状态，<b>DELETE</b> 停流并断开。</p>
+<p>错误：</p>
+<div class="table-wrap"><table><thead><tr><th>状态</th><th>情况</th><th>响应</th></tr></thead><tbody><tr><td>400</td><td>没带 body</td><td><code>Missing body</code></td></tr><tr><td>400</td><td>JSON 不合法</td><td><code>Invalid JSON</code></td></tr><tr><td>400</td><td>缺 ip 或 port</td><td><code>Missing ip or port</code></td></tr><tr><td>400</td><td>端口超出 1–65535</td><td><code>Invalid port</code></td></tr><tr><td>400</td><td>latency 非正整数（含 0、负数、小数、字符串）</td><td><code>Invalid latency</code></td></tr><tr><td>400</td><td>IP 格式不对</td><td><code>Invalid IP address</code></td></tr><tr><td>500</td><td>连不上你给的地址</td><td><code>Failed to connect</code></td></tr></tbody></table></div>
+<div class="alert tip"><div class="alert-title">提示</div><p>同一时间只接受一条数据连接。换上位机之前先 <code>/stream/stop</code> + <code>DELETE /tcp</code>。</p></div>
+<hr>
+<h2 id="http-api:其它">其它</h2>
+<div class="table-wrap"><table><thead><tr><th>端点</th><th>返回</th></tr></thead><tbody><tr><td><code>GET /</code></td><td><code>AB-32 32-Channel WiFi Server v1.0.0</code></td></tr><tr><td><code>GET /description.xml</code></td><td>SSDP 设备描述，见 <a href="#discovery">设备发现</a></td></tr><tr><td><code>GET /output/raw</code></td><td><code>Output mode set to raw</code>（占位接口）</td></tr></tbody></table></div>
+<h2 id="http-api:状态码">状态码</h2>
+<div class="table-wrap"><table><thead><tr><th>码</th><th>含义</th></tr></thead><tbody><tr><td>200</td><td>请求已处理（命令是否生效要回读确认）</td></tr><tr><td>400</td><td>参数/请求体有问题</td></tr><tr><td>404</td><td>路径不存在</td></tr><tr><td>500</td><td>设备条件不满足（没建数据通道、连不回来等）</td></tr></tbody></table></div>
+<p>错误响应体都是 <code>text/plain</code> 的纯文本，不是 JSON。</p>
+</section>
+<section class="page" id="page-troubleshooting">
+<h1 id="troubleshooting:排障">排障</h1>
+<h2 id="troubleshooting:连不上">连不上</h2>
+<h3 id="troubleshooting:post-tcp-返回-500-failed-to-connect"><code>POST /tcp</code> 返回 500 <code>Failed to connect</code></h3>
+<p>设备连不回你给的地址。依次检查：</p>
+<ol><li><code>ip</code> 填的是<b>电脑在同一网段</b>的地址（不是设备地址，也不是 VPN 地址）</li><li>端口确实在监听，而且防火墙放行了入站</li><li>电脑和设备在同一个子网 —— <code>ping &lt;设备IP&gt;</code> 能通</li></ol>
+<pre class="lang-bash"><code># Windows 放行测试端口
+netsh advfirewall firewall add rule name="AB32 test" dir=in action=allow protocol=TCP localport=7000</code></pre>
+<div class="alert tip"><div class="alert-title">提示</div><p>Windows 防火墙有时候会在程序第一次监听<b>之后</b>才生成放行规则，导致当次连接仍然被挡。 加完规则后重启一下你的程序。</p></div>
+<h3 id="troubleshooting:每个请求卡-20-秒左右">每个请求卡 20 秒左右</h3>
+<p>电脑开了系统代理（Clash、VPN、公司代理）。Python 的 <code>urllib</code> 会把发往局域网设备的请求也交给代理，等超时才回退。</p>
+<pre class="lang-python"><code>opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))</code></pre>
+<p><code>curl</code> 默认不读系统代理，所以用 curl 测很快、用 Python 测很慢，就是这个原因。</p>
+<h3 id="troubleshooting:搜不到设备">搜不到设备</h3>
+<ul><li>不在同一网段</li><li>路由器开了客户端隔离</li><li>设备没联网：LED 常亮=已联网，慢闪=配网模式</li></ul>
+<p>直接填 IP，跳过发现。</p>
+<hr>
+<h2 id="troubleshooting:收不到数据">收不到数据</h2>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>检查</th></tr></thead><tbody><tr><td><code>/stream/start</code> 返回 <code>500 Error: TCP not connected</code></td><td>还没 <code>POST /tcp</code>，或者设备回连失败</td></tr><tr><td>连接建立了但没有数据</td><td>没调 <code>/stream/start</code></td></tr><tr><td>开始有、几秒后断了</td><td>你的接收循环里有阻塞操作（比如在循环里画图/写文件），设备 3 秒写不出去就会断链</td></tr><tr><td>设备日志显示 <code>TCP write error</code></td><td>同上，主机读得太慢</td></tr></tbody></table></div>
+<p>用 <code>GET /log</code> 看设备端在干什么。</p>
+<hr>
+<h2 id="troubleshooting:数据不对">数据不对</h2>
+<h3 id="troubleshooting:波形全是乱码-数值离谱">波形全是乱码 / 数值离谱</h3>
+<ul><li>没按帧头 <code>0xA0</code> 对齐</li><li>按“每 4 帧一组”切，而不是按 <code>sampleNumber</code> 分组</li><li>24 位没做符号扩展</li></ul>
+<p>见 <a href="#data-stream">数据通道</a>。</p>
+<h3 id="troubleshooting:幅值差整数倍">幅值差整数倍</h3>
+<p>µV 换算用的增益和设备实际增益不一致。以 <code>GET /all</code> 的 <code>gains</code> 为准：</p>
+<pre class="lang-python"><code>uv_per_count = 4.5 / (2**23 - 1) / gain * 1e6
+# gain = 12 时约 0.0447034 µV/count</code></pre>
+<p>改过增益之后一定要重新算。</p>
+<h3 id="troubleshooting:通道贴死在-375000-µv">通道贴死在 ±375000 µV</h3>
+<p>电极没接，输入端悬空。接上电极就好了。</p>
+<h3 id="troubleshooting:第-1732-通道设了增益没反应">第 17–32 通道设了增益没反应</h3>
+<p>C5V2 的四颗 ADS1299 各有独立片选，ch1–32 都可以单独设置。如果下发后没变化：</p>
+<ol><li>停流后再下发（采集中会被拒绝，返回 <code>Error: stop streaming first$$$</code>）；</li><li>用 <code>GET /all</code> 的 <code>gains</code> 回读确认；</li><li>仍不对就用 <code>K</code> 命令看四片寄存器的实际值（日志里会逐片列出 <code>Readback</code>）。</li></ol>
+<blockquote><p>旧版 2V0 硬件（U4/U5/U6 共用 CS2）确实无法单独设置 ch17–32，那是硬件限制； C5V2 不受此限。</p></blockquote>
+<hr>
+<h2 id="troubleshooting:命令相关">命令相关</h2>
+<h3 id="troubleshooting:命令返回空是不是失败了">命令返回空，是不是失败了？</h3>
+<p>不是。<code>x…X</code>、<code>z…Z</code> 和未知命令都返回空串。要确认结果就回读 <code>/all</code>。</p>
+<h3 id="troubleshooting:发了-v-之后设备重启了-采集断了">发了 <code>v</code> 之后设备重启了 / 采集断了</h3>
+<p><code>v</code> 是软复位，本来就会中断采集。查版本要用大写 <code>V</code>。</p>
+<h3 id="troubleshooting:返回-register-dump-not-supported"><code>?</code> 返回 <code>Register dump not supported</code></h3>
+<p>这是占位实现，不提供寄存器内容。</p>
+<hr>
+<h2 id="troubleshooting:设备卡住不响应">设备卡住不响应</h2>
+<p>正常情况下不会。如果 <code>GET /all</code> 超时但 <code>ping</code> 还通：</p>
+<ol><li>等 5–10 秒，设备会在链路失联后自动恢复</li><li>还不行就断电重启</li></ol>
+<p>固件 v1.0.0 起有 15 秒任务看门狗，主循环卡死会自动重启。如果你遇到需要断电才能恢复的情况，请把 <code>GET /log</code> 和设备固件的 <code>build_time</code> 一起反馈。</p>
+</section>
+<section class="page" id="page-changelog">
+<h1 id="changelog:changelog">Changelog</h1>
+<p>格式参考 <a href="https://keepachangelog.com/zh-CN/1.1.0/" target="_blank" rel="noopener">Keep a Changelog</a>。</p>
+<h2 id="changelog:160-2026-11-30">[1.6.0] - 2026-11-30</h2>
+<p>对应固件 v1.0.0（2026-11-30 构建，C5V2）。</p>
+<h3 id="changelog:added">Added</h3>
+<ul><li><b>全 32 通道动态 BIAS（U3–U6 共享 <code>BIASINV</code>）</b>：基于原理图 <code>1V0.1.pdf</code> 四片 <code>BIASINV</code> 已连通的特性，动态 BIAS 与 <code>setBiasEnabled()</code> 全面扩展至全 32 路；<code>/all</code>、<code>/loff</code>、<code>/impedance</code> 新增 32 位 <code>bias_sensp</code> 字段，<code>/impedance</code> 新增 <code>bias_saved</code> 字段（保留 <code>u3_bias_sensp</code> 兼容）。</li><li><b>免 <code>Start Stream</code> 独立测阻抗</b>：调用 <code>GET /excitation?on=1</code> 时即使未建 <code>/tcp</code>、未推流，固件也会自动启动 ADS1299 本地采数并每秒更新 <code>/impedance</code>（新增 <code>adc_running</code> 字段）；关闭激励后自动停机回待机态。</li></ul>
+<h3 id="changelog:changed">Changed</h3>
+<ul><li>上位机移除旧版 <b>Impedance Live</b> 组件，统一保留 <b>Impedance Cap</b>（支持免推流一键 1 秒刷新脑电帽阻抗与 32 路动态 BIAS 矩阵）。</li><li>移除冗余的 <code>GET /loff</code> 接口（硬件比较器 <code>statp</code> / <code>statn</code> / <code>srb_rail</code> 均已直接包含在 <code>GET /impedance</code> 与 <code>GET /all</code> 响应中）。</li></ul>
+<h2 id="changelog:150-2026-11-26">[1.5.0] - 2026-11-26</h2>
+<p>对应固件 v1.0.0（2026-11-26 构建，C5V2）。</p>
+<h3 id="changelog:added-2">Added</h3>
+<ul><li>新增 <code>GET /impedance</code>：固件片上每秒完成 32 路 6 点去漂移 AC 阻抗解调、前端 <code>1 nF</code> 并联容抗补偿（开路判定 <code>0.62·Xc</code> / <code>500 kΩ</code>）与状态分类，输出 <code>kohm[32]</code>、<code>state[32]</code>、<code>window_seq</code> 及动态 <code>u3_bias_sensp</code>。</li><li>新增 <code>GET /loff</code>：提供四片 ADS1299 硬件窗口比较器（<code>85%/15%</code>）经禁用位掩码、350 ms 稳定期与 4 样本去抖后的 <code>statp</code>/<code>statn</code> 和 <code>srb_rail</code> 状态。</li><li>动态 <code>U3 BIAS_SENSP</code>：开启激励时先置 <code>0x00</code> 防止悬空通道拉偏 <code>BIASOUT</code>，随后自动将连续 2 窗正常且低偏置的 <code>U3</code> 通道重新纳入主动 DRL，异常时瞬时剔除，关闭激励后自动恢复原配置。</li><li><code>GET /all</code> 新增 <code>excitation</code>、<code>loff_statp</code>、<code>loff_statn</code>、<code>srb_rail</code>、<code>u3_bias_sensp</code> 字段。</li><li>激励注入按当前活动通道数（8/16/32）与正常输入状态生成 <code>LOFF_SENSP</code> 掩码，采用奇偶反相（<code>LOFF_FLIP=0xAA</code>）并全片回读校验。</li><li>上位机新增 <b>Impedance Cap</b> 脑电帽拓扑组件（直连 <code>/impedance</code>、1 秒刷新、动态 BIAS 青色环与 8 位状态灯），同时保留 <b>Impedance Live</b> 组件。</li></ul>
+<h3 id="changelog:changed-2">Changed</h3>
+<ul><li><code>z&lt;ch&gt;&lt;p&gt;&lt;n&gt;Z</code> 写入寄存器时走 <code>samplingPaused</code> 保护（等 2 个 DRDY 周期），与 <code>v</code> 复位同一手法；<code>p</code>/<code>n</code> 只接受 <code>0</code>/<code>1</code>，其他值返回错误。</li><li>明确 <code>z</code> 只改 LOFF_SENSP/N 掩码，不改 LOFF；AC 激励需先 <code>GET /excitation?on=1</code>。</li><li><code>GET /excitation</code> 在模拟模式下返回 <code>409</code>，寄存器校验失败返回 <code>500</code>；TCP 断开或 WiFi 断线时自动关闭激励。</li></ul>
+<h2 id="changelog:140-2026-11-18">[1.4.0] - 2026-11-18</h2>
+<p>对应固件 v1.0.0（通过构建时间区分更新）。</p>
+<h3 id="changelog:added-3">Added</h3>
+<ul><li>配网模式支持 OTA：<code>GET/POST /update?token=</code> 在 AP 模式下同样可用，配网页面 （<code>http://192.168.4.1/</code>）新增「Firmware Update」卡片，可直接选 <code>.bin</code> 升级并显示上传进度。</li><li><code>GET /config</code> 新增 <code>version</code>、<code>build_time</code>、<code>ota_token</code> 字段，配网页面据此显示 当前固件版本并取得升级授权码。</li></ul>
+<h3 id="changelog:changed-3">Changed</h3>
+<ul><li>面板 OLED 默认旋转 180°（<code>config.h</code> 的 <code>OLED_ROTATE_180</code>），仅影响屏幕朝向。</li></ul>
+<h2 id="changelog:130-2026-11-17">[1.3.0] - 2026-11-17</h2>
+<p>对应固件 v1.0.0（通过构建时间区分更新）。</p>
+<ul><li>开流统一使用 <code>GET /stream/start</code>；支持的采样率为 250 / 500 / 1000 SPS。</li><li>TCP 端口必须为 1–65535 的整数；latency 必须为正整数，省略时默认 10 ms。</li><li>修正 C5V2 数字辅助数据与恒定 <code>0xC1</code> 帧尾说明，以及通道/阻抗命令示例。</li><li>OTA 命令行示例关闭 Expect 等待并使用 HTTP/1.0 兼容模式。</li></ul>
+<h2 id="changelog:120-2026-11-11">[1.2.0] - 2026-11-11</h2>
+<p>对应固件 v1.0.0（2026-11-16 构建，C5V2）。</p>
+<h3 id="changelog:added-4">Added</h3>
+<ul><li><code>K</code> 诊断命令：逐片回读四颗 ADS1299 的寄存器（ID / CONFIG1–3 / 全部 24 个寄存器）， 结果写入 <code>/log</code>。</li><li><code>Registers updated</code> 日志现在逐片标出本次命令改动的寄存器/通道 （如 <code>changed: U4 CH9 0x50 -&gt; 0x10</code>），并打印四片镜像总表。</li><li>上电校验与配置回读改为四片逐片比对（<code>verifyRegisters</code> / <code>Readback</code>）。</li></ul>
+<h3 id="changelog:fixed">Fixed</h3>
+<ul><li><b>配网热点 SSID 变成 <code>WIFI_00000000</code></b>：配网是 AP-only 模式，STA netif 不存在， <code>WiFi.macAddress()</code> 返回全零，名字后缀随之变成 <code>00000000</code>。改用 efuse 派生的 <code>esp_read_mac(ESP_MAC_WIFI_STA)</code>，与 WiFi 模式无关；设备 ID <code>AB_EEG_xxxxxxxx</code> 一并修复。</li></ul>
+<h3 id="changelog:changed-4">Changed</h3>
+<ul><li>CONFIG2 默认值由 <code>0xD0</code> 改为 <code>0xC0</code>（上电时关闭内部测试信号源）；有通道切到 TEST 输入时仍会自动置 <code>INT_CAL=1</code> 变回 <code>0xD0</code>。</li><li>C5V2 的四颗 ADS1299 各有独立片选，ch17–32 可以逐通道配置；旧版 2V0 的 「ch9–16 联动」限制不再适用于 C5V2。</li><li>文档修正：设备（ESP32-C5）支持 <b>2.4 GHz / 5 GHz</b>，STA 默认双频自动； 配网热点默认 2.4 GHz。原文「设备只支持 2.4 GHz」不再适用。</li></ul>
+<h2 id="changelog:110-2026-11-10">[1.1.0] - 2026-11-10</h2>
+<p>客户定制版。对应固件 v1.0.0（AB-32 构建）。</p>
+<h3 id="changelog:changed-5">Changed</h3>
+<ul><li>设备标识：<code>name</code> / <code>friendlyName</code> / <code>modelName</code> 为 <b>AB-32</b>， <code>serialNumber</code> 为 <b><code>AB_EEG_xxxxxxxx</code></b>，<code>manufacturer</code> 为 <b>YanShiTech</b>， SSDP <code>SERVER</code> 头为 <code>UPNP/1.1 AB-32/1.0</code>。</li><li>配网热点名为 <b><code>WIFI_xxxxxxxx</code></b>。</li></ul>
+<h3 id="changelog:added-5">Added</h3>
+<ul><li>OpenAPI 补充 <code>/battery</code> 与 <code>/update</code>（GET 页面 / POST 上传）。</li><li><code>GET /all</code> 新增 <code>ota_token</code> 字段，升级授权码随设备状态一并返回。</li><li>面板屏幕在升级期间显示「正在升级」与进度条。</li></ul>
+<h3 id="changelog:fixed-2">Fixed</h3>
+<ul><li><code>/all</code> 的 <code>build_time</code> 现在每次编译都会刷新。</li><li>不完整的 <code>x</code>/<code>z</code> 命令不再污染后续命令：设备丢弃残片并返回 <code>Error: incomplete command$$$</code>。</li><li>采集中下发通道配置会被拒绝（<code>Error: stop streaming first$$$</code>），避免数据链被写乱。</li><li><code>/excitation</code> 参数非法时返回 400，不再静默按 off 处理。</li><li><code>/tcp</code> 端口超出 1–65535 时返回 <code>Invalid port</code>（原来误报 <code>Missing ip or port</code>）。</li></ul>
+<h2 id="changelog:100-2026-10-26">[1.0.0] - 2026-10-26</h2>
+<p>首个公开发布的版本，对应固件 v1.0.0。</p>
+<h3 id="changelog:added-6">Added</h3>
+<ul><li>设备发现（SSDP）说明。</li><li>数据通道协议：33 字节帧格式、4 帧/样本的组装规则、24 位有符号解析、辅助数据。</li><li>HTTP 接口参考：<code>/all</code>、<code>/board</code>、<code>/command</code>、<code>/stream/*</code>、<code>/log</code>、<code>/excitation</code>、<code>/tcp</code>。</li><li>命令参考：单字符命令、采样率、通道设置、阻抗、板模式、通道使能。</li><li>可运行的 Python 示例客户端（<code>examples/ns32_client.py</code>）。</li><li>OpenAPI 3.1.0 描述（<code>openapi.yaml</code>）。</li><li>排障文档。</li></ul>
+<h3 id="changelog:changed-6">Changed</h3>
+<ul><li>默认增益由 x24 调整为 x12，µV 换算系数相应变为 0.0447034 µV/count。</li></ul>
+<h3 id="changelog:fixed-3">Fixed</h3>
+<ul><li><code>d</code> 命令此前只恢复输入方式，增益/BIAS/导联脱落没有复位；现在会恢复全部通道级默认值（采样率保持不变）。</li><li><code>v</code> 软复位此前会导致主循环卡死；现已修复，耗时约 0.5 秒。</li><li>主机停止读取数据时设备可能整机卡死；现在会在约 3 秒无进展后主动断开链路，HTTP 控制面保持可用。</li><li><code>/all</code> 的 <code>build_time</code> 现在反映真实构建时间。</li></ul>
+<h3 id="changelog:known-limitations">Known limitations</h3>
+<ul><li>第 17–32 通道的增益/使能无法独立设置（与第 9–16 通道联动，硬件限制）。</li><li>接口无认证与加密，仅限受控局域网使用。</li><li><code>GET /log</code> 单次最多返回约 2 KB。</li><li>加速度为原始计数，未换算为 g。</li></ul>
+</section>
+<section class="page" id="page-openapi">
+<p>机器可读的 HTTP 接口描述（OpenAPI 3.1.0）。可直接导入 Swagger UI、Redoc 或代码生成器。</p><p><a href="api/openapi.yaml">下载 openapi.yaml</a></p><pre class="lang-yaml"><code>openapi: 3.1.0
+
+info:
+  title: AB-32 控制接口
+  version: 1.3.0
+  summary: AB-32 32 通道 EEG 采集设备的 HTTP 控制接口
+  description: |
+    AB-32 设备的 HTTP 控制面。数据面为设备主动回连的 TCP 字节流，不由本文档描述，
+    详见《AB-32 上位机开发 API 规范》第 6 章（AB32-API-001）。
+
+    ## 通用约定
+    - 服务端口固定为 **80**。
+    - 请求体为 JSON 的接口必须携带 `Content-Type: application/json`。
+    - 所有成功响应均为 `200`；业务性失败通过 4xx/5xx 表达，响应体为 `text/plain`。
+    - 时间字段为设备固件的编译时间，格式 `Mon DD YYYY HH:MM:SS`（英文月份缩写）。
+
+    ## 兼容性
+    本描述对应固件 `v1.0.0`。新增字段属于向后兼容变更；删除字段或改变语义将提升
+    主版本号。
+  contact:
+    name: YanShiTech
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+
+servers:
+  - url: http://{deviceIp}
+    description: 设备 HTTP 控制端口
+    variables:
+      deviceIp:
+        default: "192.168.1.100"
+        description: 设备在局域网中的 IPv4 地址
+
+# 本设备为局域网直连接口，不提供认证与授权。
+# 显式声明空的安全要求，避免工具误以为遗漏了鉴权定义。
+security: []
+
+tags:
+  - name: Device
+    description: 设备信息与发现
+  - name: Stream
+    description: 数据通道与推流控制
+  - name: Commands
+    description: 命令下发
+  - name: Diagnostics
+    description: 日志、激励与存活探测
+
+paths:
+  /:
+    get:
+      operationId: getRoot
+      tags: [Diagnostics]
+      summary: 存活探测
+      description: 返回一行纯文本，包含设备名、通道数与固件版本。不承载配置信息。
+      responses:
+        "200":
+          description: 设备存活
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: AB-32 32-Channel WiFi Server v1.0.0
+
+  /description.xml:
+    get:
+      operationId: getDescriptionXml
+      tags: [Device]
+      summary: SSDP 设备描述
+      description: |
+        UPnP 设备描述文档。SSDP 的 `LOCATION` 头指向本端点。
+        主机应以 `ST`（`urn:schemas-upnp-org:device:Basic:1`）过滤设备，不要按
+        `friendlyName` 文本匹配。
+      responses:
+        "200":
+          description: UPnP 设备描述
+          content:
+            application/xml:
+              schema:
+                type: string
+              example: |
+                &lt;?xml version="1.0"?&gt;
+                &lt;root xmlns="urn:schemas-upnp-org:device-1-0"&gt;
+                  &lt;specVersion&gt;&lt;major&gt;1&lt;/major&gt;&lt;minor&gt;0&lt;/minor&gt;&lt;/specVersion&gt;
+                  &lt;device&gt;
+                    &lt;deviceType&gt;urn:schemas-upnp-org:device:Basic:1&lt;/deviceType&gt;
+                    &lt;friendlyName&gt;AB-32 EEG&lt;/friendlyName&gt;
+                    &lt;presentationURL&gt;/&lt;/presentationURL&gt;
+                    &lt;serialNumber&gt;AB_EEG_XXXXXXXX&lt;/serialNumber&gt;
+                    &lt;modelName&gt;AB-32&lt;/modelName&gt;
+                    &lt;modelNumber&gt;AB-32&lt;/modelNumber&gt;
+                    &lt;manufacturer&gt;YanShiTech&lt;/manufacturer&gt;
+                    &lt;UDN&gt;uuid:xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&lt;/UDN&gt;
+                  &lt;/device&gt;
+                &lt;/root&gt;
+
+  /all:
+    get:
+      operationId: getAll
+      tags: [Device]
+      summary: 设备全貌
+      description: |
+        一次请求返回设备全部状态，建议作为连接后的第一个调用。
+        字段均为设备当前实际值；`gains` 为寄存器实时回读。
+      responses:
+        "200":
+          description: 设备状态
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeviceInfo"
+
+  /wifi:
+    get:
+      operationId: getAllAlias
+      tags: [Device]
+      summary: 设备全貌（别名）
+      description: 与 `GET /all` 完全等价，保留用于兼容旧客户端。
+      deprecated: true
+      responses:
+        "200":
+          description: 设备状态
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeviceInfo"
+
+  /board:
+    get:
+      operationId: getBoard
+      tags: [Device]
+      summary: 板型与通道状态
+      description: "`GET /all` 的子集，适合只需要板型与增益的场景。"
+      responses:
+        "200":
+          description: 板卡状态
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BoardInfo"
+
+  /battery:
+    get:
+      operationId: getBattery
+      tags: [Device]
+      summary: 电池状态
+      description: |
+        电池与充电状态。设备没有电量计时，数值字段为 0 或 -99。
+      responses:
+        "200":
+          description: 电池状态
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  battery_mv:
+                    type: integer
+                    description: 电池电压（mV）
+                  battery_pct:
+                    type: integer
+                    description: 电量百分比（0–100）
+                  battery_charging:
+                    type: boolean
+                    description: USB 接入且正在充电
+                  battery_full:
+                    type: boolean
+                    description: 充电完成
+                  battery_temp_c:
+                    type: integer
+                    description: 温度（℃，-99 表示不可用）
+
+  /command:
+    post:
+      operationId: postCommand
+      tags: [Commands]
+      summary: 下发命令字符串
+      description: |
+        把命令字符串交给设备的协议状态机，响应为设备应答原文。
+
+        注意：
+        - 部分命令成功时**返回空字符串**（如通道设置 `x…X`、阻抗 `z…Z`），
+          空响应表示命令已处理，不代表失败；需回读 `GET /all` 确认结果。
+        - 未知单字符命令被静默忽略，同样返回空字符串。
+        - 应答文本以 `$$$` 结尾（若有内容）。
+        - `v`（小写）为软复位，会中断采集，请在停止推流后使用。
+        - 最高支持 1000 SPS；采样率命令仅接受 `~4`、`~5`、`~6`。
+        - 开始采集使用 `GET /stream/start`。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommandRequest"
+            examples:
+              version:
+                summary: 查询固件版本
+                value: {command: V}
+              sampleRate:
+                summary: 设置 1000 SPS
+                value: {command: "~4"}
+              channelSetting:
+                summary: 通道 1：上电、增益 x12、正常输入、接入 BIAS
+                value: {command: "x1050101X"}
+              softReset:
+                summary: 软复位（会中断采集）
+                value: {command: v}
+      responses:
+        "200":
+          description: 设备应答（可能为空字符串）
+          content:
+            text/plain:
+              schema:
+                type: string
+              examples:
+                version:
+                  value: "v1.0.0$$$"
+                sampleRate:
+                  value: "Success: Sample rate set to 1000 Hz$$$"
+                channelSetting:
+                  value: ""
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /stream/start:
+    get:
+      operationId: startStream
+      tags: [Stream]
+      summary: 开始推流
+      description: |
+        要求数据通道已建立（已成功 `POST /tcp` 且设备回连）。
+        推流不重置采样率。`/stream/stop` 不断开 TCP，可再次 start 复用连接。
+      responses:
+        "200":
+          description: 已开始推流
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Stream started
+        "500":
+          $ref: "#/components/responses/StreamNotConnected"
+
+  /stream/stop:
+    get:
+      operationId: stopStream
+      tags: [Stream]
+      summary: 停止推流
+      description: 停止向数据通道写包，**数据连接保留**。
+      responses:
+        "200":
+          description: 已停止推流
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Stream stopped
+
+  /steam/start:
+    get:
+      operationId: startStreamAlias
+      tags: [Stream]
+      summary: 开始推流（拼写别名）
+      deprecated: true
+      responses:
+        "200":
+          description: 已开始推流
+          content:
+            text/plain:
+              schema: {type: string}
+        "500":
+          $ref: "#/components/responses/StreamNotConnected"
+
+  /steam/stop:
+    get:
+      operationId: stopStreamAlias
+      tags: [Stream]
+      summary: 停止推流（拼写别名）
+      deprecated: true
+      responses:
+        "200":
+          description: 已停止推流
+          content:
+            text/plain:
+              schema: {type: string}
+
+  /log:
+    get:
+      operationId: getLog
+      tags: [Diagnostics]
+      summary: 增量读取设备日志
+      description: |
+        返回 UTF-8 文本，单次最多约 2 KB。由于设备与推流共享同一主循环，
+        单次限制用于避免读取日志本身拖慢采集。
+
+        不带 `since` 时返回缓冲区尾部的一段（适合浏览器直接查看）。
+      parameters:
+        - name: since
+          in: query
+          required: false
+          description: 上次读取得到的游标（`X-Log-Seq`）
+          schema:
+            type: integer
+            minimum: 0
+      responses:
+        "200":
+          description: 增量日志
+          headers:
+            X-Log-Seq:
+              description: 本次读取后的新游标
+              schema: {type: integer}
+            X-Log-Oldest:
+              description: 缓冲区中最旧可用序号
+              schema: {type: integer}
+            X-Log-More:
+              description: "`1` 表示仍有积压，应立即再读"
+              schema: {type: string, enum: ["0", "1"]}
+            Cache-Control:
+              schema: {type: string, const: no-store}
+          content:
+            text/plain:
+              schema:
+                type: string
+
+  /excitation:
+    get:
+      operationId: setExcitation
+      tags: [Diagnostics]
+      summary: 开关阻抗测量激励
+      description: |
+        开启后设备向对应输入注入激励电流，用于电极阻抗测量。激励会叠加在
+        EEG 信号上，测量完成后应及时关闭。
+      parameters:
+        - name: on
+          in: query
+          required: true
+          description: "`1`/`true`/`on` 开启；`0`/`false`/`off` 关闭"
+          schema:
+            type: string
+            enum: ["0", "1", "true", "false", "on", "off"]
+      responses:
+        "200":
+          description: 当前激励状态
+          headers:
+            Cache-Control:
+              schema: {type: string, const: no-store}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExcitationResponse"
+        "400":
+          description: 缺少或非法的 `on` 参数
+          content:
+            text/plain:
+              schema: {type: string}
+              example: "Error: missing 'on' parameter (0 or 1)"
+        "409":
+          description: 模拟模式下不支持硬件激励
+          content:
+            text/plain:
+              schema: {type: string}
+        "500":
+          description: ADS1299 寄存器写入回读校验失败
+          content:
+            text/plain:
+              schema: {type: string}
+
+  /impedance:
+    get:
+      operationId: getImpedance
+      tags: [Diagnostics]
+      summary: 查询片上实时 32 路阻抗与动态 BIAS 状态
+      description: |
+        在激励开启期间（支持免 `Start Stream` 独立本地采数，也可与 TCP 推流并行），
+        固件每 1.0 秒在片上完成 32 路 6 点去漂移解调、1 nF 前端电容补偿和状态分类，
+        并跨四片（U3–U6 共享 BIASINV）动态维护全 32 路 `BIAS_SENSP` 掩码。
+      responses:
+        "200":
+          description: 32 路实时阻抗快照
+          headers:
+            Cache-Control:
+              schema: {type: string, const: no-store}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImpedanceResponse"
+
+  /tcp:
+    get:
+      operationId: getTcpStatus
+      tags: [Stream]
+      summary: 查询数据通道状态
+      responses:
+        "200":
+          description: 当前状态
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TcpStatus"
+    post:
+      operationId: configureTcp
+      tags: [Stream]
+      summary: 配置数据通道
+      description: |
+        让设备作为客户端回连到指定地址。**主机必须先在该端口监听**。
+
+        `latency` 为批量发送窗口：设备攒够约这么多毫秒的数据后一次性写出。
+        取值 1–100；**大于 100 会被改写为 50**。响应即当前连接状态。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TcpConfigRequest"
+            example: {ip: "192.168.1.50", port: 7000, latency: 10}
+      responses:
+        "200":
+          description: 已建立数据通道
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TcpStatus"
+        "400":
+          description: 请求体缺失、JSON 非法、缺少 ip/port，或端口/latency 参数非法
+          content:
+            text/plain:
+              schema: {type: string}
+              examples:
+                missingBody: {value: Missing body}
+                invalidJson: {value: Invalid JSON}
+                missingFields: {value: Missing ip or port}
+                invalidIp: {value: Invalid IP address}
+                invalidPort: {value: Invalid port}
+                invalidLatency: {value: Invalid latency}
+        "500":
+          description: 设备无法连接到给定地址
+          content:
+            text/plain:
+              schema: {type: string}
+              example: Failed to connect
+    delete:
+      operationId: deleteTcp
+      tags: [Stream]
+      summary: 断开数据通道
+      description: 停止推流并关闭数据连接。
+      responses:
+        "200":
+          description: 断开后的状态
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TcpStatus"
+
+  /output/raw:
+    get:
+      operationId: setOutputRaw
+      tags: [Diagnostics]
+      summary: 设置原始输出模式（占位）
+      responses:
+        "200":
+          description: 固定应答
+          content:
+            text/plain:
+              schema: {type: string}
+              example: Output mode set to raw
+
+  /update:
+    get:
+      operationId: getOtaPage
+      tags: [OTA]
+      summary: 固件升级页面
+      description: |
+        需要一次性 token（设备每次启动重新生成，重启后失效），
+        通过 `GET /all` 的 `ota_token` 字段获取。缺失或错误返回 401。
+      parameters:
+        - name: token
+          in: query
+          required: true
+          schema: {type: string}
+      responses:
+        "200":
+          description: HTML 升级页面
+          content:
+            text/html:
+              schema: {type: string}
+        "401":
+          description: token 无效或缺失
+
+    post:
+      operationId: uploadFirmware
+      tags: [OTA]
+      summary: 上传固件镜像
+      description: |
+        `multipart/form-data`，字段名 `firmware`，内容为随版本发布的固件文件。
+        上传期间数据流暂停，面板屏幕显示升级进度；完成后设备自动重启。
+
+        前置条件：USB 供电，或电量 &gt; 30%。
+        命令行客户端请关闭 `Expect: 100-continue`（curl 使用 `--http1.0 -H 'Expect:'`）。
+      parameters:
+        - name: token
+          in: query
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                firmware:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: 升级成功，设备约 1 秒后重启
+        "400":
+          description: 固件文件无效
+        "401":
+          description: token 无效或缺失
+        "409":
+          description: 供电不足（未接 USB 且电量 ≤ 30%）
+        "500":
+          description: 写入或校验失败
+
+components:
+  schemas:
+    DeviceInfo:
+      type: object
+      additionalProperties: false
+      required:
+        - board_connected
+        - board_type
+        - build
+        - build_time
+        - hardware
+        - heap
+        - ip
+        - latency
+        - mac
+        - name
+        - ota_token
+        - num_channels
+        - sample_rate
+        - version
+        - gains
+      properties:
+        board_connected:
+          type: boolean
+          description: 采集前端是否在线
+        board_type:
+          type: string
+          description: 板型标识
+          examples: [daisy32]
+        build:
+          type: string
+          description: 版本号 + 构建时间
+          examples: ["v1.0.0 (Nov 16 2026 16:34:33)"]
+        build_time:
+          type: string
+          description: 固件编译时间（发布方构建时刻）
+          examples: ["Nov 16 2026 16:34:33"]
+        hardware:
+          type: string
+          description: 硬件档位
+          examples: [32CH]
+        heap:
+          type: integer
+          minimum: 0
+          description: 剩余堆内存（字节）
+        ip:
+          type: string
+          format: ipv4
+        latency:
+          type: integer
+          minimum: 1
+          maximum: 100
+          description: 当前批量发送窗口（毫秒）
+        mac:
+          type: string
+          pattern: "^([0-9A-F]{2}:){5}[0-9A-F]{2}$"
+        name:
+          type: string
+          examples: [AB-32]
+        ota_token:
+          type: string
+          description: 本次启动的 OTA 授权 token（8 位十六进制），设备重启后变化
+          examples: ["15BC3C54"]
+        num_channels:
+          type: integer
+          minimum: 1
+          examples: [32]
+        sample_rate:
+          type: integer
+          description: 当前实际生效的采样率（Hz）
+          enum: [250, 500, 1000]
+        excitation:
+          type: string
+          enum: ["on", "off"]
+          description: &gt;-
+            lead-off 激励状态，直接来自 LOFF 寄存器镜像；d / 软复位 / 重启都会
+            回到 off。旧固件没有此字段（可选）。
+        loff_statp:
+          type: string
+          pattern: "^[0-9A-Fa-f]{8}$"
+          description: 32 路正输入硬件比较器 500 ms 锁存位图（十六进制）
+          examples: ["00000000"]
+        loff_statn:
+          type: string
+          pattern: "^[0-9A-Fa-f]{8}$"
+          description: 32 路负输入硬件比较器 500 ms 锁存位图（bit0-1 监控 SRB1）
+          examples: ["00000000"]
+        srb_rail:
+          type: boolean
+          description: 共享参考电极 SRB1 是否顶轨
+        u3_bias_sensp:
+          type: string
+          pattern: "^[0-9A-Fa-f]{2}$"
+          description: 主片 U3 当前实际生效的 BIAS_SENSP 掩码（十六进制，兼容字段）
+          examples: ["FF"]
+        bias_sensp:
+          type: string
+          pattern: "^[0-9A-Fa-f]{8}$"
+          description: 四片 U3–U6 全 32 路当前实际生效的 BIAS_SENSP 掩码（十六进制）
+          examples: ["FFFFFFFF"]
+        version:
+          type: string
+          pattern: "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+          examples: [v1.0.0]
+        gains:
+          type: array
+          description: 各通道当前增益（实时回读），长度等于 num_channels
+          minItems: 1
+          items:
+            type: integer
+            enum: [1, 2, 4, 6, 8, 12, 24]
+
+    BoardInfo:
+      type: object
+      additionalProperties: false
+      required: [board_connected, board_type, num_channels, sample_rate, version, gains]
+      properties:
+        board_connected: {type: boolean}
+        board_type:
+          type: string
+          examples: [daisy32]
+        num_channels:
+          type: integer
+          minimum: 1
+        sample_rate:
+          type: integer
+          enum: [250, 500, 1000]
+        version:
+          type: string
+          pattern: "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+        gains:
+          type: array
+          minItems: 1
+          items:
+            type: integer
+            enum: [1, 2, 4, 6, 8, 12, 24]
+
+    TcpConfigRequest:
+      type: object
+      additionalProperties: false
+      required: [ip, port]
+      properties:
+        ip:
+          type: string
+          format: ipv4
+          description: 主机地址（须与设备同网段且可达）
+        port:
+          type: integer
+          minimum: 1
+          maximum: 65535
+          description: 主机监听端口
+        latency:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 10
+          description: 批量发送窗口（毫秒）；省略时为 10，非正整数返回 400 Invalid latency，大于 100 时设备改为 50
+
+    TcpStatus:
+      type: object
+      additionalProperties: false
+      required: [connected, delimiter, ip_address, output, port, latency]
+      properties:
+        connected:
+          type: integer
+          enum: [0, 1]
+          description: 数据通道是否已连接（1 = 是）
+        delimiter:
+          type: boolean
+          description: 保留字段，恒为 false
+        ip_address:
+          type: string
+          description: 设备当前连接的主机地址；未连接时为空字符串
+        output:
+          type: string
+          description: 输出模式，恒为 raw
+        port:
+          type: integer
+          description: 设备当前连接的主机端口；未连接时为 0
+        latency:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: 当前批量发送窗口（毫秒）
+
+    CommandRequest:
+      type: object
+      additionalProperties: false
+      required: [command]
+      properties:
+        command:
+          type: string
+          minLength: 1
+          description: 命令字符串，可为多条命令的拼接
+          examples: ["V", "~4", "x1050101X"]
+
+    ExcitationResponse:
+      type: object
+      additionalProperties: false
+      required: [excitation]
+      properties:
+        excitation:
+          type: string
+          enum: ["on", "off"]
+
+    ImpedanceResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - excitation
+        - streaming
+        - adc_running
+        - sample_rate
+        - window_seq
+        - dynamic_bias
+        - bias_sensp
+        - bias_saved
+        - u3_bias_sensp
+        - u3_bias_saved
+        - srb_rail
+        - statp
+        - statn
+        - kohm
+        - state
+      properties:
+        excitation:
+          type: string
+          enum: ["on", "off"]
+        streaming:
+          type: boolean
+        adc_running:
+          type: boolean
+          description: ADS1299 是否处于连续转换采数状态（免推流独立测阻抗时为 true）
+        sample_rate:
+          type: integer
+          enum: [250, 500, 1000]
+        window_seq:
+          type: integer
+          minimum: 0
+          description: 1 秒解调窗口递增序号
+        dynamic_bias:
+          type: boolean
+          description: 全 32 路动态 BIAS_SENSP 是否启用
+        bias_sensp:
+          type: string
+          pattern: "^[0-9A-Fa-f]{8}$"
+          description: 四片 U3–U6 当前 32 位 BIAS_SENSP 掩码
+        bias_saved:
+          type: string
+          pattern: "^[0-9A-Fa-f]{8}$"
+          description: 开激励前保存的四片 32 位 BIAS_SENSP 原始掩码
+        u3_bias_sensp:
+          type: string
+          pattern: "^[0-9A-Fa-f]{2}$"
+        u3_bias_saved:
+          type: string
+          pattern: "^[0-9A-Fa-f]{2}$"
+        srb_rail:
+          type: boolean
+        statp:
+          type: string
+          pattern: "^[0-9A-Fa-f]{8}$"
+        statn:
+          type: string
+          pattern: "^[0-9A-Fa-f]{8}$"
+        kohm:
+          type: array
+          minItems: 32
+          maxItems: 32
+          items:
+            type: ["number", "null"]
+          description: 32 路电极阻抗（kΩ），非数值状态为 null
+        state:
+          type: array
+          minItems: 32
+          maxItems: 32
+          items:
+            type: string
+            enum: ["NONE", "OK", "WARN", "BAD", "OPEN", "SAT", "RAIL", "REF!", "OFF", "SHORT", "TEST", "MUX"]
+
+  responses:
+    BadRequest:
+      description: 请求非法
+      content:
+        text/plain:
+          schema: {type: string}
+    StreamNotConnected:
+      description: 数据通道尚未建立
+      content:
+        text/plain:
+          schema: {type: string}
+          example: "Error: TCP not connected"
+</code></pre>
+</section>
+<section class="page" id="page-example">
+<h2>1. 脑电采集客户端（ns32_client.py）</h2><p>完整可运行的 Python 采流客户端。<a href="api/examples/ns32_client.py">下载 ns32_client.py</a></p><pre class="lang-python"><code>#!/usr/bin/env python3
+"""NS-32 最小上位机示例。
+
+只用标准库。连接设备、收数据、按通道增益换算成 µV 并打印。
+退出时自动停止推流并断开数据通道。
+
+用法：
+    python ns32_client.py --device 192.168.1.100 --local 192.168.1.50 --samples 20
+
+--local 是本机与设备同网段的地址（设备要连回这个地址）。
+"""
+
+import argparse
+import json
+import socket
+import sys
+import urllib.request
+
+# 局域网直连不走系统代理：装了 Clash/VPN/公司代理时，urllib 会把请求交给代理，
+# 每个请求要等代理超时才回退（实测每次约 21 秒）。
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+VREF = 4.5
+ADC_MAX = (1 &lt;&lt; 23) - 1
+
+
+class NS32:
+    def __init__(self, device, local_ip, port=7000, timeout=5.0):
+        self.device = device          # "ip" 或 "ip:port"
+        self.local_ip = local_ip
+        self.port = port
+        self.timeout = timeout
+        self.sock = None
+        self.pending = {}
+        self.prev_sn = None
+        self.lost = 0
+
+    # ---- HTTP -----------------------------------------------------------
+    def _http(self, method, path, body=None):
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(
+            f"http://{self.device}{path}",
+            data=data,
+            method=method,
+            headers={"Content-Type": "application/json"} if data else {},
+        )
+        with _OPENER.open(req, timeout=self.timeout) as r:
+            return r.read().decode("utf-8", "replace")
+
+    def info(self):
+        """GET /all，返回设备状态字典。"""
+        return json.loads(self._http("GET", "/all"))
+
+    def command(self, cmd):
+        """POST /command。成功但无内容的命令返回空串。"""
+        return self._http("POST", "/command", {"command": cmd})
+
+    # ---- 数据通道 -------------------------------------------------------
+    def connect(self, latency=10):
+        """监听 -&gt; POST /tcp -&gt; 等设备回连 -&gt; /stream/start。"""
+        srv = socket.socket()
+        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        srv.bind(("0.0.0.0", self.port))
+        srv.listen(1)
+
+        self._http("POST", "/tcp",
+                   {"ip": self.local_ip, "port": self.port, "latency": latency})
+        self.sock, _ = srv.accept()
+        self.sock.settimeout(self.timeout)
+        srv.close()
+        return self._http("GET", "/stream/start")
+
+    def stop(self):
+        """停止推流并断开。顺序不能反。"""
+        try:
+            self._http("GET", "/stream/stop")
+        except Exception:
+            pass
+        try:
+            self._http("DELETE", "/tcp")
+        except Exception:
+            pass
+        if self.sock is not None:
+            try:
+                self.sock.close()
+            except Exception:
+                pass
+            self.sock = None
+
+    def read_samples(self):
+        """生成器：每产出一个 32 通道样本（原始 24 位计数列表）。"""
+        buf = b""
+        while True:
+            try:
+                chunk = self.sock.recv(4096)
+            except socket.timeout:
+                continue
+            if not chunk:
+                return
+
+            buf += chunk
+            while len(buf) &gt;= 33:
+                pkt, buf = buf[:33], buf[33:]
+                if pkt[0] != 0xA0:          # 错位，丢一字节重新对齐
+                    continue
+
+                sn = pkt[1]
+                # 同一组的 4 帧共用一个编号，只在编号变化时统计丢包
+                if self.prev_sn is not None and sn != self.prev_sn:
+                    self.lost += (sn - self.prev_sn - 1) &amp; 0xFF
+                self.prev_sn = sn
+
+                counts = []
+                for i in range(8):
+                    off = 2 + i * 3
+                    v = (pkt[off] &lt;&lt; 16) | (pkt[off + 1] &lt;&lt; 8) | pkt[off + 2]
+                    if v &amp; 0x800000:        # 24 位补码符号扩展
+                        v -= 0x1000000
+                    counts.append(v)
+
+                acc = self.pending.setdefault(sn, [])
+                acc.extend(counts)
+                if len(acc) == 32:
+                    del self.pending[sn]
+                    yield acc, pkt[26:32], pkt[32]
+
+                # 丢帧的样本永远凑不满，限制缓存避免无限增长
+                while len(self.pending) &gt; 16:
+                    self.pending.pop(next(iter(self.pending)))
+
+
+def to_uv(counts, gains):
+    """按各通道增益把计数换算成 µV。"""
+    return [c * VREF / ADC_MAX / g * 1e6 for c, g in zip(counts, gains)]
+
+
+def main():
+    ap = argparse.ArgumentParser(description="NS-32 采集示例")
+    ap.add_argument("--device", required=True, help="设备地址，如 192.168.1.100")
+    ap.add_argument("--local", required=True, help="本机同网段地址")
+    ap.add_argument("--port", type=int, default=7000, help="本机监听端口")
+    ap.add_argument("--latency", type=int, default=10, help="批量发送窗口 ms")
+    ap.add_argument("--samples", type=int, default=20, help="收多少个样本后退出")
+    ap.add_argument("--raw", action="store_true", help="打印原始计数而不是 µV")
+    args = ap.parse_args()
+
+    ns = NS32(args.device, args.local, args.port)
+    try:
+        info = ns.info()
+        gains = info["gains"]
+        print(f"device : {info['name']}  {info['version']}  build {info['build_time']}")
+        print(f"config : {info['num_channels']} channels @ {info['sample_rate']} SPS, "
+              f"gain x{gains[0]}")
+
+        ns.connect(latency=args.latency)
+        print("stream : started\n")
+
+        for idx, (counts, aux, footer) in enumerate(ns.read_samples(), 1):
+            values = counts if args.raw else to_uv(counts, gains)
+            unit = "count" if args.raw else "µV"
+            print(f"[{idx:4d}] ch1-4: "
+                  + " ".join(f"{v:10.1f}" for v in values[:4]) + f"  ({unit})")
+            if idx &gt;= args.samples:
+                break
+
+        print(f"\nreceived {idx} samples, lost {ns.lost}")
+    except KeyboardInterrupt:
+        print("\ninterrupted")
+    finally:
+        ns.stop()
+        print("stopped")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+</code></pre><h2>2. 32 路片上实时阻抗检测（impedance_test.py）</h2><p>免 <code>Start Stream</code> 独立运行，每秒刷新 32 路阻值、状态与全 32 路动态 BIAS。<a href="api/examples/impedance_test.py">下载 impedance_test.py</a></p><pre class="lang-python"><code>#!/usr/bin/env python3
+"""AB-32 32 路片上实时阻抗检测示例（免 Start Stream 独立运行）。
+
+只用 Python 标准库。无需建立 /tcp 数据通道，也无需调用 /stream/start：
+  1. GET /all             读取设备信息与初始 BIAS 掩码
+  2. GET /excitation?on=1 开启 6 nA AC @ fDR/4 激励与片上 ADC 本地采数
+  3. 每 500 ms 轮询 GET /impedance，捕获固件每 1.0 秒产出的新窗口 (window_seq)，
+     打印 32 路阻值、状态及全 32 路动态 BIAS (DRL) 激活标记
+  4. 退出或 Ctrl+C 时自动调用 GET /excitation?on=0 恢复设备空闲态
+
+用法：
+    python impedance_test.py --device 192.168.202.101
+    python impedance_test.py --device 192.168.202.101 --duration 10 --preset wet
+    python impedance_test.py --device 192.168.202.101 --duration 0 --preset dry
+"""
+
+import argparse
+import json
+import sys
+import time
+import urllib.request
+
+# 局域网直连绕过系统代理（防止 Clash/VPN 导致单次请求阻塞超时）
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+PRESETS = {
+    "wet": (10.0, 30.0),   # 湿电极：OK &lt;= 10 kΩ, WARN 10-30 kΩ, BAD &gt; 30 kΩ
+    "dry": (50.0, 100.0),  # 干电极：OK &lt;= 50 kΩ, WARN 50-100 kΩ, BAD &gt; 100 kΩ
+}
+
+
+def http_get_json(device: str, path: str, timeout: float = 5.0) -&gt; dict:
+    url = f"http://{device}{path}"
+    req = urllib.request.Request(url, method="GET")
+    with _OPENER.open(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8", "replace"))
+
+
+def classify(raw_state: str, kohm, ok_max: float, warn_max: float) -&gt; str:
+    if raw_state in ("SAT", "OPEN", "RAIL", "REF!", "OFF", "SHORT", "TEST", "MUX", "NONE"):
+        return raw_state
+    if kohm is None:
+        return raw_state
+    if kohm &lt;= ok_max:
+        return "OK"
+    if kohm &lt;= warn_max:
+        return "WARN"
+    return "BAD"
+
+
+def print_window(imp: dict, preset: str, elapsed_s: float) -&gt; None:
+    ok_max, warn_max = PRESETS[preset]
+    bias_hex = imp.get("bias_sensp", imp.get("u3_bias_sensp", "00"))
+    bias_mask = int(bias_hex, 16)
+    bias_cnt = bin(bias_mask).count("1")
+    kohm_list = imp.get("kohm", [])
+    state_list = imp.get("state", [])
+    n_ch = min(32, len(state_list))
+
+    counts = {"OK": 0, "WARN": 0, "BAD": 0, "FAULT": 0, "OFF": 0}
+    cells = []
+    for ch in range(n_ch):
+        st_raw = state_list[ch]
+        kv = kohm_list[ch] if ch &lt; len(kohm_list) else None
+        st = classify(st_raw, kv, ok_max, warn_max)
+        if st in ("OK", "WARN", "BAD"):
+            counts[st] += 1
+            val_str = f"{kv:5.1f}k" if kv &lt; 100.0 else f"{kv:5.0f}k"
+        elif st in ("OFF", "SHORT", "TEST", "MUX"):
+            counts["OFF"] += 1
+            val_str = f"{st:&gt;6s}"
+        else:
+            counts["FAULT"] += 1
+            val_str = f"{st:&gt;6s}"
+
+        drl_mark = "*" if ((bias_mask &gt;&gt; ch) &amp; 1) else " "
+        cells.append(f"CH{ch + 1:02d}{drl_mark} {val_str} {st:&lt;4s}")
+
+    ref_str = "RAIL!" if imp.get("srb_rail") else "OK"
+    print(
+        f"\n[t={elapsed_s:5.1f}s] seq={imp.get('window_seq')}  "
+        f"sr={imp.get('sample_rate')}Hz  adc={imp.get('adc_running')}  strm={imp.get('streaming')}  "
+        f"REF={ref_str}  BIAS=0x{bias_mask:08X} ({bias_cnt}/32)  "
+        f"OK={counts['OK']} WARN={counts['WARN']} BAD={counts['BAD']} OPEN/SAT={counts['FAULT']}"
+    )
+    # 4 列 × 8 行排版，带 * 表示该通道已纳入动态 DRL BIAS
+    for row in range(0, n_ch, 4):
+        print("  " + " | ".join(cells[row : row + 4]))
+
+
+def main() -&gt; int:
+    ap = argparse.ArgumentParser(description="AB-32 片上 32 路实时阻抗检测示例")
+    ap.add_argument("--device", required=True, help="设备 IP（如 192.168.202.101）")
+    ap.add_argument("--duration", type=float, default=10.0,
+                    help="持续测试秒数（默认 10s；设为 0 表示持续运行直到 Ctrl+C）")
+    ap.add_argument("--poll", type=float, default=0.5,
+                    help="轮询 /impedance 间隔秒数（默认 0.5s，匹配固件 1.0s 窗口）")
+    ap.add_argument("--preset", choices=["wet", "dry"], default="wet",
+                    help="分级阈值档位：wet=10/30kΩ（默认），dry=50/100kΩ")
+    args = ap.parse_args()
+
+    info = http_get_json(args.device, "/all")
+    print(
+        f"设备: {info.get('name')}  版本: {info.get('version')} ({info.get('build_time')})  "
+        f"采样率: {info.get('sample_rate')}Hz  初始 BIAS: {info.get('bias_sensp', info.get('u3_bias_sensp'))}"
+    )
+
+    try:
+        res = http_get_json(args.device, "/excitation?on=1")
+        print(f"开启阻抗激励: {res}  （带 * 通道表示已动态纳入 32 路 DRL BIAS）")
+
+        t0 = time.monotonic()
+        last_seq = http_get_json(args.device, "/impedance").get("window_seq", -1)
+        while args.duration &lt;= 0 or (time.monotonic() - t0) &lt; args.duration:
+            imp = http_get_json(args.device, "/impedance")
+            seq = imp.get("window_seq", -1)
+            if seq != last_seq and seq &gt; 0:
+                last_seq = seq
+                print_window(imp, args.preset, time.monotonic() - t0)
+            time.sleep(args.poll)
+    except KeyboardInterrupt:
+        print("\n收到中断信号，正在关闭激励...")
+    finally:
+        try:
+            off_res = http_get_json(args.device, "/excitation?on=0")
+            imp_end = http_get_json(args.device, "/impedance")
+            print(
+                f"\n已关闭激励: {off_res}  "
+                f"adc_running={imp_end.get('adc_running')}  "
+                f"bias_sensp={imp_end.get('bias_sensp', imp_end.get('u3_bias_sensp'))}"
+            )
+        except Exception as e:
+            print(f"\n警告：关闭激励失败（请手动调用 /excitation?on=0）: {e}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+</code></pre>
+</section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var pages = document.querySelectorAll('.page');
+  var links = document.querySelectorAll('.nav-item');
+
+  function show(pid, anchor) {
+    var found = false;
+    pages.forEach(function (p) {
+      var on = p.id === 'page-' + pid;
+      p.hidden = !on;
+      if (on) found = true;
+    });
+    if (!found) { pid = 'overview'; document.querySelectorAll('.page').forEach(function (p) {
+        p.hidden = p.id !== 'page-overview'; }); }
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-page') === pid);
+    });
+    if (anchor) {
+      var el = document.getElementById(pid + ':' + anchor);
+      if (el) { el.scrollIntoView(); return; }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function route() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!h) return show('overview');
+    var i = h.indexOf(':');
+    if (i < 0) show(h);
+    else show(h.slice(0, i), h.slice(i + 1));
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+
+  // 代码复制
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy';
+    btn.textContent = '复制';
+    btn.addEventListener('click', function () {
+      var text = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
+      function done() { btn.textContent = '已复制'; setTimeout(function () { btn.textContent = '复制'; }, 1200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+    pre.appendChild(btn);
+  });
+
+  // 目录过滤
+  var filter = document.getElementById('filter');
+  filter.addEventListener('input', function () {
+    var q = filter.value.trim().toLowerCase();
+    document.querySelectorAll('.nav-item').forEach(function (a) {
+      a.style.display = !q || a.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+    });
+  });
+
+  // 主题切换
+  var themeBtn = document.getElementById('theme');
+  function setDark(on) {
+    document.documentElement.style.colorScheme = on ? 'dark' : 'light';
+    // 简单起见：直接用 data-theme 覆盖媒体查询
+    var style = document.getElementById('forced-theme');
+    if (!style) {
+      style = document.createElement('style');
+      style.id = 'forced-theme';
+      document.head.appendChild(style);
+    }
+    style.textContent = on
+      ? ':root{--bg:#0d1117;--bg-soft:#161b22;--ink:#e6edf3;--ink-2:#8b949e;--line:#30363d;--line-soft:#21262d;--accent:#4493f8;--accent-bg:#121d2f;--code-bg:#161b22;--code-ink:#e6edf3;--sidebar:#0d1117;--note:#4493f8;--note-bg:#121d2f;--tip:#3fb950;--tip-bg:#0f2417;--warn:#d29922;--warn-bg:#2b2111;--danger:#f85149;--danger-bg:#2d1214}'
+      : ':root{--bg:#ffffff;--bg-soft:#f6f8fa;--ink:#1f2328;--ink-2:#59636e;--line:#d1d9e0;--line-soft:#eaeef2;--accent:#0969da;--accent-bg:#ddf4ff;--code-bg:#f6f8fa;--code-ink:#1f2328;--sidebar:#f6f8fa;--note:#0969da;--note-bg:#ddf4ff;--tip:#1a7f37;--tip-bg:#dafbe1;--warn:#9a6700;--warn-bg:#fff8c5;--danger:#cf222e;--danger-bg:#ffebe9}';
+    try { localStorage.setItem('ns32-dark', on ? '1' : '0'); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('ns32-dark'); } catch (e) {}
+  if (saved === '1') setDark(true);
+  themeBtn.addEventListener('click', function () {
+    var dark = document.documentElement.style.colorScheme !== 'dark';
+    setDark(dark);
+  });
+})();
+</script>
+</body>
+</html>

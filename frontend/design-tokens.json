@@ -1,0 +1,868 @@
+{
+  "tokens": {
+    "space-0": {
+      "value": "0px",
+      "description": "间距基础值"
+    },
+    "space-4": {
+      "value": "4px",
+      "description": "间距基础值"
+    },
+    "space-8": {
+      "value": "8px",
+      "description": "间距基础值"
+    },
+    "space-12": {
+      "value": "12px",
+      "description": "间距基础值"
+    },
+    "space-16": {
+      "value": "16px",
+      "description": "间距基础值"
+    },
+    "space-20": {
+      "value": "20px",
+      "description": "间距基础值"
+    },
+    "space-24": {
+      "value": "24px",
+      "description": "间距基础值"
+    },
+    "space-28": {
+      "value": "28px",
+      "description": "间距基础值"
+    },
+    "space-32": {
+      "value": "32px",
+      "description": "间距基础值"
+    },
+    "space-36": {
+      "value": "36px",
+      "description": "间距基础值"
+    },
+    "space-40": {
+      "value": "40px",
+      "description": "间距基础值"
+    },
+    "space-48": {
+      "value": "48px",
+      "description": "间距基础值"
+    },
+    "space-52": {
+      "value": "52px",
+      "description": "间距基础值"
+    },
+    "space-56": {
+      "value": "56px",
+      "description": "间距基础值"
+    },
+    "space-64": {
+      "value": "64px",
+      "description": "间距基础值"
+    },
+    "space-80": {
+      "value": "80px",
+      "description": "间距基础值"
+    },
+    "space-88": {
+      "value": "88px",
+      "description": "间距基础值"
+    },
+    "space-96": {
+      "value": "96px",
+      "description": "间距基础值"
+    },
+    "space-112": {
+      "value": "112px",
+      "description": "间距基础值"
+    },
+    "font-size-12": {
+      "value": "12px",
+      "description": "字号基础值"
+    },
+    "font-size-14": {
+      "value": "14px",
+      "description": "字号基础值"
+    },
+    "font-size-16": {
+      "value": "16px",
+      "description": "字号基础值"
+    },
+    "font-size-18": {
+      "value": "18px",
+      "description": "字号基础值"
+    },
+    "font-size-20": {
+      "value": "20px",
+      "description": "字号基础值"
+    },
+    "font-size-24": {
+      "value": "24px",
+      "description": "字号基础值"
+    },
+    "font-size-32": {
+      "value": "32px",
+      "description": "字号基础值"
+    },
+    "font-family": {
+      "value": "\"Segoe UI\", \"Microsoft YaHei\", \"PingFang SC\", sans-serif",
+      "description": "系统字体"
+    },
+    "font-caption-size": {
+      "value": "var(--eeg-font-size-12)",
+      "description": "文字层级"
+    },
+    "font-caption-line": {
+      "value": "20px",
+      "description": "文字行高"
+    },
+    "font-body-size": {
+      "value": "var(--eeg-font-size-14)",
+      "description": "文字层级"
+    },
+    "font-body-line": {
+      "value": "22px",
+      "description": "文字行高"
+    },
+    "font-message-family": {
+      "value": "\"Microsoft YaHei UI\", var(--eeg-font-family)",
+      "description": "MasterGo 消息字体"
+    },
+    "font-message-line": {
+      "value": "26px",
+      "description": "MasterGo 消息文字行高"
+    },
+    "font-message-tracking": {
+      "value": "0.3px",
+      "description": "MasterGo 消息文字字距"
+    },
+    "font-section-size": {
+      "value": "var(--eeg-font-size-16)",
+      "description": "文字层级"
+    },
+    "font-section-line": {
+      "value": "24px",
+      "description": "文字行高"
+    },
+    "font-dialog-size": {
+      "value": "var(--eeg-font-size-18)",
+      "description": "文字层级"
+    },
+    "font-dialog-line": {
+      "value": "28px",
+      "description": "文字行高"
+    },
+    "font-page-size": {
+      "value": "var(--eeg-font-size-20)",
+      "description": "文字层级"
+    },
+    "font-page-line": {
+      "value": "28px",
+      "description": "文字行高"
+    },
+    "font-hero-size": {
+      "value": "var(--eeg-font-size-24)",
+      "description": "文字层级"
+    },
+    "font-hero-line": {
+      "value": "32px",
+      "description": "文字行高"
+    },
+    "font-display-size": {
+      "value": "var(--eeg-font-size-32)",
+      "description": "文字层级"
+    },
+    "font-display-line": {
+      "value": "40px",
+      "description": "文字行高"
+    },
+    "color-primary": {
+      "value": "#0071E3",
+      "description": "语义色：primary"
+    },
+    "color-input-border": {
+      "value": "#DEDEE3",
+      "description": "输入控件默认边框"
+    },
+    "color-patient-delete": {
+      "value": "#BE454B",
+      "description": "患者删除按钮文字及图标"
+    },
+    "color-patient-delete-border": {
+      "value": "#EAD9DB",
+      "description": "患者删除按钮边框"
+    },
+    "color-patient-table-header": {
+      "value": "#8694A2",
+      "description": "患者表格表头文字"
+    },
+    "color-patient-table-text": {
+      "value": "#526477",
+      "description": "患者表格行文字"
+    },
+    "color-patient-table-selected": {
+      "value": "#EFF6FD",
+      "description": "患者表格选中行背景"
+    },
+    "color-hover": {
+      "value": "#2852DB",
+      "description": "语义色：hover"
+    },
+    "color-active": {
+      "value": "#1D3FB8",
+      "description": "语义色：active"
+    },
+    "color-selected": {
+      "value": "#EBF0FF",
+      "description": "语义色：selected"
+    },
+    "color-text": {
+      "value": "#1F293D",
+      "description": "语义色：text"
+    },
+    "color-secondary": {
+      "value": "#4B5870",
+      "description": "语义色：secondary"
+    },
+    "color-tertiary": {
+      "value": "#5D6A80",
+      "description": "语义色：tertiary"
+    },
+    "color-disabled": {
+      "value": "#8C96A8",
+      "description": "语义色：disabled"
+    },
+    "color-inverse": {
+      "value": "#FFFFFF",
+      "description": "语义色：inverse"
+    },
+    "color-breadcrumb-ancestor": {
+      "value": "rgba(255, 255, 255, 0.5)",
+      "description": "深色顶栏面包屑的上级文字"
+    },
+    "color-page": {
+      "value": "#E3EDFA",
+      "description": "页面大背景与框架淡蓝色，区别于面板标题背景"
+    },
+    "color-workspace": {
+      "value": "#F5F5F7",
+      "description": "工作站浅灰背景"
+    },
+    "color-surface": {
+      "value": "#FFFFFF",
+      "description": "语义色：surface"
+    },
+    "color-subtle": {
+      "value": "#F7F8FC",
+      "description": "语义色：subtle"
+    },
+    "color-disabled-bg": {
+      "value": "#EDF0F5",
+      "description": "语义色：disabled-bg"
+    },
+    "color-border": {
+      "value": "#7B879C",
+      "description": "语义色：border"
+    },
+    "color-divider": {
+      "value": "#DCE2ED",
+      "description": "语义色：divider"
+    },
+    "color-service-online": {
+      "value": "#22C55E",
+      "description": "服务连接状态点亮绿色"
+    },
+    "color-success": {
+      "value": "#256B45",
+      "description": "语义色：success"
+    },
+    "color-success-bg": {
+      "value": "#EDF7F0",
+      "description": "语义色：success-bg"
+    },
+    "color-warning": {
+      "value": "#875500",
+      "description": "语义色：warning"
+    },
+    "color-warning-bg": {
+      "value": "#FFF7E6",
+      "description": "语义色：warning-bg"
+    },
+    "color-error": {
+      "value": "#B42318",
+      "description": "语义色：error"
+    },
+    "color-error-hover": {
+      "value": "#912018",
+      "description": "语义色：error-hover"
+    },
+    "color-error-active": {
+      "value": "#751A13",
+      "description": "语义色：error-active"
+    },
+    "color-error-bg": {
+      "value": "#FFF1F0",
+      "description": "语义色：error-bg"
+    },
+    "color-info": {
+      "value": "#2852DB",
+      "description": "语义色：info"
+    },
+    "color-info-bg": {
+      "value": "#EBF0FF",
+      "description": "语义色：info-bg"
+    },
+    "color-overlay": {
+      "value": "rgba(20, 30, 52, 0.40)",
+      "description": "语义色：overlay"
+    },
+    "color-dialog-overlay": {
+      "value": "rgba(0, 0, 0, 0.5)",
+      "description": "MasterGo 普通弹窗遮罩"
+    },
+    "color-dialog-title": {
+      "value": "#12151A",
+      "description": "MasterGo 弹窗标题"
+    },
+    "color-dialog-close": {
+      "value": "#7B838C",
+      "description": "MasterGo 弹窗关闭图标"
+    },
+    "color-dialog-message": {
+      "value": "#F5F6F7",
+      "description": "MasterGo 弹窗确认文字背景"
+    },
+    "color-dialog-secondary": {
+      "value": "#606266",
+      "description": "MasterGo 弹窗次要按钮文字"
+    },
+    "color-dialog-border": {
+      "value": "#DCDFE6",
+      "description": "MasterGo 弹窗次要按钮边框"
+    },
+    "color-loading": {
+      "value": "rgba(255, 255, 255, 0.94)",
+      "description": "语义色：loading"
+    },
+    "color-spinner-track": {
+      "value": "rgba(255, 255, 255, 0.40)",
+      "description": "语义色：spinner-track"
+    },
+    "color-primary-light-3": {
+      "value": "#7092FF",
+      "description": "组件派生色"
+    },
+    "color-primary-light-5": {
+      "value": "#99B1FF",
+      "description": "组件派生色"
+    },
+    "color-primary-light-7": {
+      "value": "#C2D0FF",
+      "description": "组件派生色"
+    },
+    "color-primary-light-8": {
+      "value": "#D6E0FF",
+      "description": "组件派生色"
+    },
+    "radius-small": {
+      "value": "4px",
+      "description": "控件圆角"
+    },
+    "radius-panel": {
+      "value": "8px",
+      "description": "面板圆角"
+    },
+    "radius-dialog": {
+      "value": "12px",
+      "description": "弹窗圆角"
+    },
+    "control-height": {
+      "value": "32px",
+      "description": "标准控件高度"
+    },
+    "control-large": {
+      "value": "40px",
+      "description": "登录及宽松控件"
+    },
+    "nav-item-height": {
+      "value": "50px",
+      "description": "工作站及管理后台侧栏导航项最小高度"
+    },
+    "table-row": {
+      "value": "50px",
+      "description": "表格行高"
+    },
+    "table-header": {
+      "value": "40px",
+      "description": "表头高度"
+    },
+    "table-footer": {
+      "value": "48px",
+      "description": "分页区高度"
+    },
+    "table-page": {
+      "value": "32px",
+      "description": "分页按钮"
+    },
+    "panel-header": {
+      "value": "48px",
+      "description": "面板标题最小高度"
+    },
+    "layout-filter": {
+      "value": "240px",
+      "description": "筛选栏宽度"
+    },
+    "layout-detail": {
+      "value": "288px",
+      "description": "配置栏宽度"
+    },
+    "layout-playback-detail": {
+      "value": "360px",
+      "description": "MasterGo 回放报告右侧显示参数卡片宽度"
+    },
+    "playback-toggle-size": {
+      "value": "46px",
+      "description": "MasterGo 回放播放与暂停圆形按钮尺寸"
+    },
+    "layout-patient-min": {
+      "value": "640px",
+      "description": "患者与历史检查区域最小宽度"
+    },
+    "dialog-small": {
+      "value": "480px",
+      "description": "标准弹窗"
+    },
+    "dialog-confirmation": {
+      "value": "400px",
+      "description": "MasterGo 紧凑确认弹窗"
+    },
+    "dialog-confirmation-height": {
+      "value": "200px",
+      "description": "MasterGo 删除确认弹窗高度"
+    },
+    "dialog-medium": {
+      "value": "640px",
+      "description": "宽弹窗"
+    },
+    "dialog-large": {
+      "value": "880px",
+      "description": "设置弹窗"
+    },
+    "dialog-settings": {
+      "value": "1040px",
+      "description": "MasterGo 系统设置弹窗"
+    },
+    "dialog-settings-height": {
+      "value": "914px",
+      "description": "MasterGo 系统设置弹窗高度上限"
+    },
+    "settings-nav-width": {
+      "value": "180px",
+      "description": "MasterGo 设置左侧导航宽度"
+    },
+    "settings-nav-item-height": {
+      "value": "56px",
+      "description": "MasterGo 设置导航项高度"
+    },
+    "settings-device-row-height": {
+      "value": "60px",
+      "description": "设置内附近设备行最小高度"
+    },
+    "settings-event-card-min-width": {
+      "value": "140px",
+      "description": "事件卡片换列的最小宽度"
+    },
+    "settings-event-card-radius": {
+      "value": "16px",
+      "description": "MasterGo 事件卡片圆角"
+    },
+    "settings-event-card-shadow": {
+      "value": "0 3px 5px rgba(82, 102, 133, 0.06)",
+      "description": "MasterGo 事件卡片阴影"
+    },
+    "settings-detail-text": {
+      "value": "#475C8E",
+      "description": "MasterGo 设置辅助文字"
+    },
+    "message-width": {
+      "value": "400px",
+      "description": "MasterGo 消息标准宽度"
+    },
+    "icon-small": {
+      "value": "16px",
+      "description": "小图标"
+    },
+    "icon-default": {
+      "value": "20px",
+      "description": "默认图标"
+    },
+    "icon-large": {
+      "value": "24px",
+      "description": "大图标"
+    },
+    "motion-fast": {
+      "value": "120ms",
+      "description": "悬停过渡"
+    },
+    "motion-normal": {
+      "value": "200ms",
+      "description": "展开过渡"
+    },
+    "shadow-card": {
+      "value": "0 3px 15px rgba(0, 0, 0, 0.035)",
+      "description": "卡片轻阴影"
+    },
+    "shadow-popup": {
+      "value": "0 4px 16px rgba(20, 30, 52, 0.12)",
+      "description": "弹层阴影"
+    },
+    "shadow-modal": {
+      "value": "0 12px 40px rgba(20, 30, 52, 0.20)",
+      "description": "模态阴影"
+    },
+    "shadow-dialog": {
+      "value": "0 8px 20px rgba(0, 0, 0, 0.08), 0 12px 32px 4px rgba(0, 0, 0, 0.04)",
+      "description": "MasterGo 普通弹窗双层阴影"
+    },
+    "shadow-message": {
+      "value": "0 8px 11px -4px rgba(45, 54, 67, 0.04), 0 20px 24px -4px rgba(45, 54, 67, 0.04)",
+      "description": "MasterGo 消息阴影"
+    },
+    "space-inline": {
+      "value": "var(--eeg-space-8)",
+      "description": "图文、按钮间隔"
+    },
+    "space-panel": {
+      "value": "var(--eeg-space-16)",
+      "description": "面板内边距与面板间隔"
+    },
+    "space-section": {
+      "value": "var(--eeg-space-24)",
+      "description": "分组间距与弹窗内边距"
+    },
+    "space-44": {
+      "value": "44px",
+      "description": "布局间距"
+    },
+    "color-primary-text": {
+      "value": "#2852DB",
+      "description": "浅蓝背景上的品牌文字及交互图标，保证对比度"
+    },
+    "panel-header-bg": {
+      "value": "var(--eeg-color-selected)",
+      "description": "面板标题栏背景，独立于内容区及表格列头"
+    },
+    "layout-nav": {
+      "value": "176px",
+      "description": "左侧导航栏宽度"
+    },
+    "layout-date-range": {
+      "value": "440px",
+      "description": "MasterGo 日期范围控件宽度"
+    },
+    "layout-mastergo-search": {
+      "value": "231px",
+      "description": "MasterGo 数据管理搜索框宽度"
+    },
+    "titlebar-height": {
+      "value": "48px",
+      "description": "顶部操作栏最小高度"
+    },
+    "color-nav": {
+      "value": "var(--eeg-color-page)",
+      "description": "左侧导航背景"
+    },
+    "color-titlebar": {
+      "value": "var(--eeg-color-page)",
+      "description": "顶部操作栏背景"
+    },
+    "scrollbar-size": {
+      "value": "8px",
+      "description": "原生滚动条拖动区域宽度及横向高度"
+    },
+    "scrollbar-thumb": {
+      "value": "#ADB3BD",
+      "description": "滚动条灰色滑块"
+    },
+    "scrollbar-thumb-hover": {
+      "value": "#858E9D",
+      "description": "滚动条滑块悬停及拖动颜色"
+    },
+    "z-message": {
+      "value": "4000",
+      "description": "操作反馈层级，高于常规弹窗"
+    },
+    "color-danger-button": {
+      "value": "#F56C6C",
+      "description": "危险操作按钮：Element Plus Danger 默认色"
+    },
+    "color-danger-button-hover": {
+      "value": "#F89898",
+      "description": "危险操作按钮悬停色"
+    },
+    "color-danger-button-active": {
+      "value": "#C45656",
+      "description": "危险操作按钮按下色"
+    },
+    "color-danger-button-disabled": {
+      "value": "#FAB6B6",
+      "description": "危险操作按钮禁用色"
+    },
+    "color-danger-menu-text": {
+      "value": "#FF574D",
+      "description": "账号菜单退出登录项默认文字色"
+    },
+    "color-channel-01": {
+      "value": "#0071E3",
+      "description": "脑电通道 1 固定配色（按原始通道编号）"
+    },
+    "color-channel-02": {
+      "value": "#7A3E8E",
+      "description": "脑电通道 2 固定配色（按原始通道编号）"
+    },
+    "color-channel-03": {
+      "value": "#29678C",
+      "description": "脑电通道 3 固定配色（按原始通道编号）"
+    },
+    "color-channel-04": {
+      "value": "#2C735A",
+      "description": "脑电通道 4 固定配色（按原始通道编号）"
+    },
+    "color-channel-05": {
+      "value": "#916900",
+      "description": "脑电通道 5 固定配色（按原始通道编号）"
+    },
+    "color-channel-06": {
+      "value": "#B74C27",
+      "description": "脑电通道 6 固定配色（按原始通道编号）"
+    },
+    "color-channel-07": {
+      "value": "#B63339",
+      "description": "脑电通道 7 固定配色（按原始通道编号）"
+    },
+    "color-channel-08": {
+      "value": "#89502E",
+      "description": "脑电通道 8 固定配色（按原始通道编号）"
+    },
+    "color-channel-09": {
+      "value": "#4B5870",
+      "description": "脑电通道 9 固定配色（按原始通道编号）"
+    },
+    "color-channel-10": {
+      "value": "#684AB0",
+      "description": "脑电通道 10 固定配色（按原始通道编号）"
+    },
+    "color-channel-11": {
+      "value": "#006D77",
+      "description": "脑电通道 11 固定配色（按原始通道编号）"
+    },
+    "color-channel-12": {
+      "value": "#4E702B",
+      "description": "脑电通道 12 固定配色（按原始通道编号）"
+    },
+    "color-channel-13": {
+      "value": "#9A5615",
+      "description": "脑电通道 13 固定配色（按原始通道编号）"
+    },
+    "color-channel-14": {
+      "value": "#A13760",
+      "description": "脑电通道 14 固定配色（按原始通道编号）"
+    },
+    "color-channel-15": {
+      "value": "#3E60A0",
+      "description": "脑电通道 15 固定配色（按原始通道编号）"
+    },
+    "color-channel-16": {
+      "value": "#716120",
+      "description": "脑电通道 16 固定配色（按原始通道编号）"
+    },
+    "color-channel-17": {
+      "value": "#435B76",
+      "description": "脑电通道 17 固定配色（按原始通道编号）"
+    },
+    "color-channel-18": {
+      "value": "#864A77",
+      "description": "脑电通道 18 固定配色（按原始通道编号）"
+    },
+    "color-channel-19": {
+      "value": "#236F62",
+      "description": "脑电通道 19 固定配色（按原始通道编号）"
+    },
+    "color-channel-20": {
+      "value": "#606B32",
+      "description": "脑电通道 20 固定配色（按原始通道编号）"
+    },
+    "color-channel-21": {
+      "value": "#A53E24",
+      "description": "脑电通道 21 固定配色（按原始通道编号）"
+    },
+    "color-channel-22": {
+      "value": "#794B51",
+      "description": "脑电通道 22 固定配色（按原始通道编号）"
+    },
+    "color-channel-23": {
+      "value": "#54519C",
+      "description": "脑电通道 23 固定配色（按原始通道编号）"
+    },
+    "color-channel-24": {
+      "value": "#006C92",
+      "description": "脑电通道 24 固定配色（按原始通道编号）"
+    },
+    "color-channel-25": {
+      "value": "#835E30",
+      "description": "脑电通道 25 固定配色（按原始通道编号）"
+    },
+    "color-channel-26": {
+      "value": "#4B6A4D",
+      "description": "脑电通道 26 固定配色（按原始通道编号）"
+    },
+    "color-channel-27": {
+      "value": "#8C3851",
+      "description": "脑电通道 27 固定配色（按原始通道编号）"
+    },
+    "color-channel-28": {
+      "value": "#5E5380",
+      "description": "脑电通道 28 固定配色（按原始通道编号）"
+    },
+    "color-channel-29": {
+      "value": "#30678A",
+      "description": "脑电通道 29 固定配色（按原始通道编号）"
+    },
+    "color-channel-30": {
+      "value": "#78602D",
+      "description": "脑电通道 30 固定配色（按原始通道编号）"
+    },
+    "color-channel-31": {
+      "value": "#8C483B",
+      "description": "脑电通道 31 固定配色（按原始通道编号）"
+    },
+    "color-channel-32": {
+      "value": "#52615A",
+      "description": "脑电通道 32 固定配色（按原始通道编号）"
+    },
+    "font-control-line": {
+      "value": "24px",
+      "description": "MasterGo 表单和按钮文字行高"
+    },
+    "font-login-line": {
+      "value": "45px",
+      "description": "MasterGo 登录标题行高"
+    },
+    "color-brand-500": {
+      "value": "#2A6EE9",
+      "description": "MasterGo 品牌主色"
+    },
+    "color-brand-600": {
+      "value": "#1B4DFF",
+      "description": "MasterGo 品牌强调色"
+    },
+    "color-brand-700": {
+      "value": "#3370FF",
+      "description": "MasterGo 品牌交互色"
+    },
+    "color-brand-50": {
+      "value": "#F2F5FF",
+      "description": "MasterGo 品牌浅色背景"
+    },
+    "color-brand-100": {
+      "value": "#E2E8FF",
+      "description": "MasterGo 品牌选中背景"
+    },
+    "color-soft-button-hover": {
+      "value": "#E6EDFF",
+      "description": "MasterGo 浅色按钮悬停背景和边框"
+    },
+    "color-soft-button-active": {
+      "value": "#D6E2FF",
+      "description": "MasterGo 浅色按钮按下背景和边框"
+    },
+    "color-soft-button-disabled-bg": {
+      "value": "#F5F6F8",
+      "description": "MasterGo 浅色按钮禁用背景和边框"
+    },
+    "color-soft-button-disabled-text": {
+      "value": "#B8BEC8",
+      "description": "MasterGo 浅色按钮禁用文字"
+    },
+    "color-text-strong": {
+      "value": "#333333",
+      "description": "MasterGo 强调文字"
+    },
+    "color-text-muted": {
+      "value": "#666666",
+      "description": "MasterGo 辅助文字"
+    },
+    "color-text-placeholder": {
+      "value": "#A9B0B8",
+      "description": "MasterGo 占位文字"
+    },
+    "color-waveform-channel-label": {
+      "value": "#B7BDC5",
+      "description": "采集和回放波形通道名称"
+    },
+    "color-border-light": {
+      "value": "#E8E8EA",
+      "description": "MasterGo 浅色边框"
+    },
+    "color-input-border-mastergo": {
+      "value": "#AFBACA",
+      "description": "MasterGo 输入框边框"
+    },
+    "color-surface-mastergo": {
+      "value": "#F6F6F6",
+      "description": "MasterGo 输入框和工作区浅色背景"
+    },
+    "radius-icon": {
+      "value": "6px",
+      "description": "MasterGo 图标按钮圆角"
+    },
+    "radius-control": {
+      "value": "10px",
+      "description": "MasterGo 控件圆角"
+    },
+    "radius-pill": {
+      "value": "99px",
+      "description": "MasterGo 胶囊按钮圆角"
+    },
+    "control-medium": {
+      "value": "36px",
+      "description": "MasterGo 中等控件高度"
+    },
+    "control-tall": {
+      "value": "48px",
+      "description": "MasterGo 表头和宽松控件高度"
+    },
+    "control-login": {
+      "value": "56px",
+      "description": "MasterGo 登录输入框高度"
+    },
+    "table-header-mastergo": {
+      "value": "48px",
+      "description": "MasterGo 表头高度"
+    },
+    "table-row-mastergo": {
+      "value": "56px",
+      "description": "MasterGo 表格行高"
+    },
+    "layout-nav-mastergo": {
+      "value": "192px",
+      "description": "MasterGo 左侧导航宽度"
+    },
+    "layout-nav-collapsed": {
+      "value": "68px",
+      "description": "MasterGo 工作站侧栏折叠宽度"
+    },
+    "titlebar-height-mastergo": {
+      "value": "64px",
+      "description": "MasterGo 顶部标题栏高度"
+    },
+    "shadow-mastergo-card": {
+      "value": "0 8px 20px rgba(0,0,0,0.08)",
+      "description": "MasterGo 卡片阴影"
+    },
+    "shadow-mastergo-focus": {
+      "value": "0 0 2px 0 #19DC61",
+      "description": "MasterGo 在线状态光晕"
+    }
+  }
+}

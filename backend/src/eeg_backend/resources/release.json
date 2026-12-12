@@ -1,0 +1,25 @@
+{
+  "product_version": "1.0.0",
+  "product_spec": "full",
+  "released_at": null,
+  "components": {
+    "frontend": {
+      "version": "1.0.0"
+    },
+    "backend": {
+      "version": "1.0.0"
+    },
+    "desktop": {
+      "version": "1.0.0"
+    }
+  },
+  "update_history": [
+    {
+      "version": "1.0.0",
+      "released_at": null,
+      "changes": [
+        "V1.0.0版本"
+      ]
+    }
+  ]
+}

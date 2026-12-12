@@ -1,0 +1,18 @@
+{
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "electron": "^39.8.1",
+    "electron-builder": "26.18.0"
+  },
+  "name": "eeg-electron-validation",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:frontend": "npm run build --prefix .. --workspace frontend",
+    "test": "npm run test:unit && npm run test:smoke",
+    "test:unit": "node --test \"*.test.cjs\"",
+    "test:smoke": "node smoke.cjs"
+  }
+}

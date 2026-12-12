@@ -1,0 +1,29 @@
+{
+  "version": "3.2.0",
+  "binding_version": "2.2.2",
+  "base_url": "https://github.com/guanzhi/GmSSL/releases/download/v3.2.0/",
+  "platforms": {
+    "linux-x86_64": {
+      "asset": "GmSSL-3.2.0-Linux-x86_64.tar.gz",
+      "sha256": "ddc9e21527b33fe6fa66e7a1496e52eb3a41d0219c6ea69a7ca3306bba922730",
+      "library": "libgmssl.so.3.2"
+    },
+    "macos-arm64": {
+      "asset": "GmSSL-3.2.0-macOS-arm64.tar.gz",
+      "sha256": "0108024f533380362b2230ec24f7844f39136181df64cf859e023f92f7826acd",
+      "library": "libgmssl.3.2.dylib"
+    },
+    "macos-x86_64": {
+      "asset": "GmSSL-3.2.0-macOS-x86_64.tar.gz",
+      "sha256": "e99e43571940b39b26df470117eb920bdcb1219b7e40bd847cb0c747c68490bb",
+      "library": "libgmssl.3.2.dylib"
+    },
+    "windows-x86_64": {
+      "asset": "GmSSL-3.2.0-win64.zip",
+      "sha256": "d062923f09bfa74b06dbba74c4bda5e43a194d8aadec2ac82d723bbce0c5b7a5",
+      "library": "gmssl.dll"
+    }
+  },
+  "binding_commit": "ca69e8caa1c5e536e377b4b8d92c783fd3739472",
+  "binding_archive_sha256": "7da1742c4aed611687681acae032fab15479904d68d10de2c6a6be2d0b71a84d"
+}

@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27,<2", "pydantic>=2,<3"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eeg-backend"
+version = "1.0.0"
+description = "Digital EEG host local backend"
+requires-python = ">=3.11"
+dependencies = [
+  "brainflow==5.23.0",
+  "gmssl-python==2.2.2",
+  "pyedflib==0.1.42",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "sqlalchemy>=2.0.38,<2.1",
+  "alembic>=1.14,<2",
+  "pwdlib[argon2]>=0.2,<1",
+  "pydantic-settings>=2.8,<3",
+  "pycaw==20260927; sys_platform == 'win32'",
+  "comtypes>=1.4.8,<2; sys_platform == 'win32'",
+  "screen-brightness-control==0.27.2; sys_platform == 'win32'",
+  "websockets>=14,<17",
+  "python-docx>=1.1,<2",
+  "reportlab>=4,<5",
+  "cryptography>=46,<49",
+  "psutil>=6,<8",
+  "esptool==5.2.0",
+  "mne==1.13.2",
+  "autoreject==0.5.1",
+  "scipy>=1.11,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+    "httpx2",
+    "ruff>=0.11,<1",
+    "edfio==0.4.18",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eeg_backend"]
+
+[tool.hatch.build.hooks.custom]
+path = "hatch_build.py"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[[tool.uv.index]]
+name = "pypi-mirror"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[tool.uv.sources]
+gmssl-python = { url = "https://github.com/GmSSL/GmSSL-Python/archive/ca69e8caa1c5e536e377b4b8d92c783fd3739472.tar.gz" }

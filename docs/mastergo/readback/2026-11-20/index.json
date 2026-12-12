@@ -1,0 +1,330 @@
+{
+  "documentId": "210571195487096",
+  "pageId": "0:9969",
+  "generatedAt": "2026-11-20",
+  "nodeCount": 23,
+  "nodes": [
+    {
+      "order": 1,
+      "label": "总体",
+      "nodeId": "42:01843",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=42%3A01843",
+      "file": "docs/mastergo/readback/2026-11-20/01-42_01843.md",
+      "mcpNodeName": "总体",
+      "size": [
+        "14604px",
+        "8300px"
+      ],
+      "status": "success",
+      "characters": 3169272
+    },
+    {
+      "order": 2,
+      "label": "登录",
+      "nodeId": "31:02028",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=31%3A02028",
+      "file": "docs/mastergo/readback/2026-11-20/02-31_02028.md",
+      "mcpNodeName": "登录",
+      "size": [
+        "1120px",
+        "720px"
+      ],
+      "status": "success",
+      "characters": 10076
+    },
+    {
+      "order": 3,
+      "label": "数据采集",
+      "nodeId": "0:9975",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A9975",
+      "file": "docs/mastergo/readback/2026-11-20/03-0_9975.md",
+      "mcpNodeName": "数据采集",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 272414
+    },
+    {
+      "order": 4,
+      "label": "数据采集_删除",
+      "nodeId": "0:10437",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A10437",
+      "file": "docs/mastergo/readback/2026-11-20/04-0_10437.md",
+      "mcpNodeName": "数据采集_删除",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 80438
+    },
+    {
+      "order": 5,
+      "label": "数据采集_采集中",
+      "nodeId": "0:11895",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A11895",
+      "file": "docs/mastergo/readback/2026-11-20/05-0_11895.md",
+      "mcpNodeName": "数据采集_采集中",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 106025
+    },
+    {
+      "order": 6,
+      "label": "管理员后台",
+      "nodeId": "0:10032",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A10032",
+      "file": "docs/mastergo/readback/2026-11-20/06-0_10032.md",
+      "mcpNodeName": "管理员后台",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 110644
+    },
+    {
+      "order": 7,
+      "label": "数据管理_回放_沉稳",
+      "nodeId": "0:38161",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A38161",
+      "file": "docs/mastergo/readback/2026-11-20/07-0_38161.md",
+      "mcpNodeName": "数据管理_回放_沉稳",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 101758
+    },
+    {
+      "order": 8,
+      "label": "数据管理_详情",
+      "nodeId": "0:38174",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A38174",
+      "file": "docs/mastergo/readback/2026-11-20/08-0_38174.md",
+      "mcpNodeName": "数据管理_详情",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 266229
+    },
+    {
+      "order": 9,
+      "label": "数据管理_导出",
+      "nodeId": "0:37144",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A37144",
+      "file": "docs/mastergo/readback/2026-11-20/09-0_37144.md",
+      "mcpNodeName": "数据管理_导出",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 262651
+    },
+    {
+      "order": 10,
+      "label": "数据管理",
+      "nodeId": "0:11987",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A11987",
+      "file": "docs/mastergo/readback/2026-11-20/10-0_11987.md",
+      "mcpNodeName": "数据管理",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 245971
+    },
+    {
+      "order": 11,
+      "label": "数据采集_收起_连接状态_下拉_禁选",
+      "nodeId": "0:10067",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A10067",
+      "file": "docs/mastergo/readback/2026-11-20/11-0_10067.md",
+      "mcpNodeName": "数据采集_收起/连接状态/下拉/禁选",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 281336
+    },
+    {
+      "order": 12,
+      "label": "数据采集_无搜索结果",
+      "nodeId": "0:33922",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A33922",
+      "file": "docs/mastergo/readback/2026-11-20/12-0_33922.md",
+      "mcpNodeName": "数据采集_无搜索结果",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 80347
+    },
+    {
+      "order": 13,
+      "label": "数据采集_空状态",
+      "nodeId": "0:33731",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A33731",
+      "file": "docs/mastergo/readback/2026-11-20/13-0_33731.md",
+      "mcpNodeName": "数据采集_空状态",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 83012
+    },
+    {
+      "order": 14,
+      "label": "数据采集_新建_编辑患者",
+      "nodeId": "0:31648",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A31648",
+      "file": "docs/mastergo/readback/2026-11-20/14-0_31648.md",
+      "mcpNodeName": "数据采集_新建/编辑患者",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 101981
+    },
+    {
+      "order": 15,
+      "label": "数据采集_阻抗检测_2D_变体A",
+      "nodeId": "0:13874",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A13874",
+      "file": "docs/mastergo/readback/2026-11-20/15-0_13874.md",
+      "mcpNodeName": "数据采集_阻抗检测_2D",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 97593
+    },
+    {
+      "order": 16,
+      "label": "数据采集_阻抗检测_2D_变体B",
+      "nodeId": "0:11901",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A11901",
+      "file": "docs/mastergo/readback/2026-11-20/16-0_11901.md",
+      "mcpNodeName": "数据采集_阻抗检测_2D",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 113194
+    },
+    {
+      "order": 17,
+      "label": "系统设置_账号",
+      "nodeId": "0:18503",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A18503",
+      "file": "docs/mastergo/readback/2026-11-20/17-0_18503.md",
+      "mcpNodeName": "系统设置_账号",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 98122
+    },
+    {
+      "order": 18,
+      "label": "系统设置_系统",
+      "nodeId": "0:15962",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A15962",
+      "file": "docs/mastergo/readback/2026-11-20/18-0_15962.md",
+      "mcpNodeName": "系统设置_系统",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 125547
+    },
+    {
+      "order": 19,
+      "label": "系统设置_事件标记_动态链接",
+      "nodeId": "0:22906",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A22906",
+      "file": "docs/mastergo/readback/2026-11-20/19-0_22906.md",
+      "mcpNodeName": "系统设置_事件标记_动态链接",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 118288
+    },
+    {
+      "order": 20,
+      "label": "系统设置_事件标记_变体A",
+      "nodeId": "0:10058",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A10058",
+      "file": "docs/mastergo/readback/2026-11-20/20-0_10058.md",
+      "mcpNodeName": "系统设置_事件标记",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 111000
+    },
+    {
+      "order": 21,
+      "label": "系统设置_事件标记_变体B",
+      "nodeId": "0:18787",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A18787",
+      "file": "docs/mastergo/readback/2026-11-20/21-0_18787.md",
+      "mcpNodeName": "系统设置_事件标记",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 120528
+    },
+    {
+      "order": 22,
+      "label": "系统设置_屏幕校准",
+      "nodeId": "0:16592",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A16592",
+      "file": "docs/mastergo/readback/2026-11-20/22-0_16592.md",
+      "mcpNodeName": "系统设置_屏幕校准",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 102302
+    },
+    {
+      "order": 23,
+      "label": "系统设置_导联设置",
+      "nodeId": "0:14037",
+      "url": "https://mastergo.iflytek.com/file/210571195487096?fileOpenFrom=shared&devMode=true&page_id=0%3A9969&layer_id=0%3A14037",
+      "file": "docs/mastergo/readback/2026-11-20/23-0_14037.md",
+      "mcpNodeName": "系统设置_导联设置",
+      "size": [
+        "1920px",
+        "1080px"
+      ],
+      "status": "success",
+      "characters": 172905
+    }
+  ]
+}

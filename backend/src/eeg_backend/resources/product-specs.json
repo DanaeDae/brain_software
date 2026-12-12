@@ -1,0 +1,16 @@
+{
+  "specifications": {
+    "NS-M0801": { "channel_counts": [8], "bandpass": "01" },
+    "NS-M0802": { "channel_counts": [8], "bandpass": "02" },
+    "NS-M1601": { "channel_counts": [16], "bandpass": "01" },
+    "NS-M1602": { "channel_counts": [16], "bandpass": "02" },
+    "NS-M3201": { "channel_counts": [32], "bandpass": "01" },
+    "NS-M3202": { "channel_counts": [32], "bandpass": "02" },
+    "full": { "channel_counts": [8, 16, 32], "bandpass": "full" }
+  },
+  "bandpass": {
+    "01": { "low": [0.53, 1.6], "high": [15, 30, 35, 45, 60, 70], "minimum": 0.5, "maximum": 70 },
+    "02": { "low": [0.053, 0.16, 0.53, 1.6], "high": [15, 30, 35, 45, 60, 70, 100], "minimum": 0.05, "maximum": 100 },
+    "full": { "low": [0.053, 0.16, 0.53, 1.6], "high": [15, 30, 35, 45, 60, 70, 100], "minimum": 0.01, "maximum": 100 }
+  }
+}

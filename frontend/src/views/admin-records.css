@@ -1,0 +1,17 @@
+.admin-records-layout { display: flex; flex: 1; min-height: 0; min-width: 0; background: #434958; }
+.admin-records-main { flex: 1; min-width: 0; overflow: auto; padding: var(--eeg-space-24); display: flex; flex-direction: column; gap: var(--eeg-space-16); background: var(--eeg-color-surface); border-top-left-radius: var(--eeg-radius-dialog); }
+:where(.admin-records-main) > .client-pane { flex: 1; min-height: min-content; }
+.admin-records-main .app-table__body { contain: size; min-height: calc(var(--app-table-header-height) + var(--eeg-space-112)); }
+.admin-page-layout .admin-records-main { border-start-start-radius: 20px; }
+.admin-page-layout .app-table--workstation .el-table__body tr { cursor: default; }
+.admin-records-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--eeg-space-12); }
+.admin-records-heading h1 { margin: 0; font-size: var(--eeg-font-page-size); line-height: var(--eeg-font-page-line); }
+.admin-records-actions, .admin-records-filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--eeg-space-12); }
+.admin-records-filters { margin: 0; padding: var(--eeg-space-16); }
+.admin-records-actions .el-button + .el-button { margin-inline-start: 0; }
+.admin-records-filters .el-form-item { margin: 0; }
+.admin-records-filters .el-input, .admin-records-filters .el-select { width: var(--eeg-layout-nav); max-width: 100%; }
+@media (max-width: 640px) {
+  .admin-records-main, .admin-records-filters { padding: var(--eeg-space-8); }
+  .admin-records-filters .el-form-item { min-width: 0; max-width: 100%; }
+}

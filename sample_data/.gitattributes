@@ -1,0 +1,2 @@
+# EDF stores binary EEG samples; preserve bytes when staging and checking out.
+*.edf binary
